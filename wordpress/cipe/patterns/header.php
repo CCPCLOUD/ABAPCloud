@@ -13,8 +13,8 @@
 	<div class="wp-block-group">
 		<!-- wp:group {"className":"cipe-brand","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 		<div class="wp-block-group cipe-brand">
-			<!-- wp:image {"width":"76px","height":"76px","sizeSlug":"full","linkDestination":"custom"} -->
-			<figure class="wp-block-image size-full is-resized"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Inicio', 'cipe' ); ?>" style="width:76px;height:76px"/></a></figure>
+			<!-- wp:image {"width":"76px","height":"74px","sizeSlug":"full","linkDestination":"custom"} -->
+			<figure class="wp-block-image size-full is-resized"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Inicio', 'cipe' ); ?>" style="width:76px;height:74px"/></a></figure>
 			<!-- /wp:image -->
 			<!-- wp:paragraph {"fontSize":"small"} -->
 			<p class="has-small-font-size">Consejo Iberoamericano<br>de Arte, Psicología y Educación.</p>

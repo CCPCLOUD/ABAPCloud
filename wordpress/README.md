@@ -16,7 +16,7 @@ Para actualizarlo más adelante repite los pasos: WordPress te ofrecerá **Reemp
 **Apariencia → Editor → Plantillas → Página de inicio** (puede aparecer como *Portada*) (o pulsa *Editar sitio* en la barra superior estando en la portada).
 Haz clic en cualquier texto para cambiarlo y pulsa **Guardar**.
 
-- **Logotipo**: el que trae el tema es provisional. Haz clic en él (en la cabecera) → **Reemplazar** → sube tu SVG/PNG.
+- **Logotipo**: incluido en el tema (`assets/images/logo.svg`), redibujado a partir del original.
 - **Menú**: Apariencia → Editor → Navegación. Los enlaces apuntan a `/quienes-somos/`, `/cuerpo-colegiado/`, `/solicitar-aval/`, `/consultar-registro/` y `/contacto/`. Crea esas páginas con esos nombres (o cambia los enlaces).
 - **Botones**: en el panel derecho → *Estilos* puedes elegir **Con flecha** o **Contorno con flecha**.
 - **Colores y tipografía**: Apariencia → Editor → Estilos. La paleta del diseño ya está cargada (Crema, Verde petróleo, Salvia, Ocre, Texto).
@@ -43,5 +43,6 @@ cd wordpress && rm -f cipe.zip && zip -r cipe.zip cipe -x '*.DS_Store'
 
 ## Historial de versiones
 
+- **0.3.0** – Logotipo definitivo (SVG redibujado del original) y título de portada ajustado a las medidas del diseño (60 px).
 - **0.2.0** – El Inicio pasa a ser una página normal (se crea y configura sola). Nueva plantilla *Página sin título*, patrón *Inicio – Página completa*, imagen de vista previa del tema y pie de página siempre abajo.
 - **0.1.0** – Primera versión: cabecera, menú y página de Inicio.

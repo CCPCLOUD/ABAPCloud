@@ -135,10 +135,10 @@
 				{
 					"slug": "xx-large",
 					"name": "Título",
-					"size": "64px",
+					"size": "60px",
 					"fluid": {
 						"min": "38px",
-						"max": "64px"
+						"max": "60px"
 					}
 				}
 			]
@@ -175,7 +175,8 @@
 			"h1": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--xx-large)",
-					"lineHeight": "1.0"
+					"lineHeight": "1.07",
+					"letterSpacing": "0"
 				}
 			},
 			"h2": {
