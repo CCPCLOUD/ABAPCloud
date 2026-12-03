@@ -6,8 +6,8 @@
  * Description: Frase de introducción y los tres pasos para obtener un aval.
  */
 ?>
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"40px","bottom":"40px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:40px;padding-bottom:40px">
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"40px","bottom":"40px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:40px;padding-bottom:40px">
 	<!-- wp:paragraph {"fontSize":"large"} -->
 	<p class="has-large-font-size">Reconocemos iniciativas de la sociedad civil con valor social.</p>
 	<!-- /wp:paragraph -->

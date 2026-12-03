@@ -32,7 +32,7 @@ Haz clic en cualquier texto para cambiarlo y pulsa **Guardar**.
 | `cipe/style.css` | Detalles visuales: botones con flecha, pasos 1-2-3, buscador, menú activo |
 | `cipe/functions.php` | Carga de estilos, estilos de botón y marca del menú activo |
 | `cipe/parts/` | Cabecera y pie de página |
-| `cipe/templates/` | Plantillas: portada, páginas y listado |
+| `cipe/templates/` | Plantillas: página, página sin título y listado |
 | `cipe/patterns/` | Secciones de la página de Inicio |
 
 ## Volver a generar el ZIP
@@ -40,3 +40,8 @@ Haz clic en cualquier texto para cambiarlo y pulsa **Guardar**.
 ```bash
 cd wordpress && rm -f cipe.zip && zip -r cipe.zip cipe -x '*.DS_Store'
 ```
+
+## Historial de versiones
+
+- **0.2.0** – El Inicio pasa a ser una página normal (se crea y configura sola). Nueva plantilla *Página sin título*, patrón *Inicio – Página completa*, imagen de vista previa del tema y pie de página siempre abajo.
+- **0.1.0** – Primera versión: cabecera, menú y página de Inicio.

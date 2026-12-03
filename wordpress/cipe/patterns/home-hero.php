@@ -6,8 +6,8 @@
  * Description: Título principal, texto de introducción y dos botones.
  */
 ?>
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"16px","bottom":"40px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:16px;padding-bottom:40px">
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"16px","bottom":"40px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:16px;padding-bottom:40px">
 	<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group">
 	<!-- wp:heading {"level":1,"style":{"layout":{"selfStretch":"fit"}},"className":"cipe-hero-title"} -->
