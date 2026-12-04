@@ -470,3 +470,16 @@ function cipe_privacy_upgrade_notice() {
 	);
 }
 add_action( 'admin_notices', 'cipe_privacy_upgrade_notice' );
+
+/**
+ * En móvil se ocultan los saltos de línea pensados para escritorio; para que
+ * no se peguen las palabras, se asegura un espacio antes de cada salto.
+ */
+function cipe_space_before_br( $block_content ) {
+	if ( false === stripos( $block_content, '<br' ) ) {
+		return $block_content;
+	}
+	return preg_replace( '/(?<=[^\s>])<br\s*\/?>/i', ' <br>', $block_content );
+}
+add_filter( 'render_block_core/heading', 'cipe_space_before_br' );
+add_filter( 'render_block_core/paragraph', 'cipe_space_before_br' );

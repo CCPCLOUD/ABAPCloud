@@ -76,6 +76,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **0.6.1** – Títulos de la portada y de cada sección en mayúsculas y más pequeños (48 px y 40 px); entradillas bajo los títulos a 24 px; corregidas palabras pegadas en móvil al quitar saltos de línea.
 - **0.6.0** (+ plugin IberoAPE 1.3.0) – Web de una sola página: todo el contenido en el Inicio (una sección debajo de otra, con el contenido actual de cada página), menú que lleva a cada sección con desplazamiento suave y marca la sección visible, cabecera fija, cierre del menú del móvil al elegir sección. Las páginas sueltas pasan a borrador y sus direcciones antiguas redirigen a su sección. El buscador del Inicio muestra los resultados en la sección Consultar registro. Antes del cambio se guarda una revisión del Inicio.
 - **0.5.1** (+ plugin IberoAPE 1.2.1) – Aviso de privacidad pensado para personas de cualquier país: apartado «Personas de cualquier país», transferencias internacionales a miembros del Consejo fuera de la UE (decisiones de adecuación y cláusulas contractuales tipo), derechos ARCO, plazo de respuesta, autoridad del propio país y edad mínima de 18 años. El texto se actualiza solo si el borrador no se había editado.
 - **0.5.0** (+ plugin IberoAPE 1.2.0) – Página «Aviso de privacidad» (borrador para España), enlace en el pie de página, casilla de aceptación obligatoria en los formularios con fecha guardada e información básica de privacidad editable.
