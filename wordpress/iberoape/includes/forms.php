@@ -133,6 +133,26 @@ function iberoape_render_form( $form, $attrs = array() ) {
 		<input type="hidden" name="ape_redirect" value="<?php echo esc_url( remove_query_arg( array( 'ape_ok', 'ape_k' ) ) ); ?>">
 		<?php wp_nonce_field( 'iberoape_enviar_' . $form, 'ape_nonce' ); ?>
 
+		<?php
+		$privacy_url  = get_privacy_policy_url();
+		$privacy_info = iberoape_get_setting( 'privacidad_info' );
+		?>
+		<div class="ape-privacy">
+			<label class="ape-check" for="ape-<?php echo esc_attr( $form ); ?>-privacidad">
+				<input type="checkbox" id="ape-<?php echo esc_attr( $form ); ?>-privacidad" name="ape_privacidad" value="1" required <?php checked( ! empty( $old['privacidad'] ) ); ?>>
+				<span>
+					<?php if ( $privacy_url ) : ?>
+						He leído y acepto el <a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener">aviso de privacidad</a>.
+					<?php else : ?>
+						He leído y acepto el aviso de privacidad.
+					<?php endif; ?>
+				</span>
+			</label>
+			<?php if ( '' !== trim( $privacy_info ) ) : ?>
+				<p class="ape-privacy__info"><?php echo esc_html( $privacy_info ); ?></p>
+			<?php endif; ?>
+		</div>
+
 		<?php if ( '' !== trim( $attrs['nota'] ) ) : ?>
 			<p class="ape-form__note"><?php echo esc_html( $attrs['nota'] ); ?></p>
 		<?php endif; ?>
@@ -186,6 +206,11 @@ function iberoape_handle_submit() {
 		}
 	}
 
+	$values['privacidad'] = empty( $_POST['ape_privacidad'] ) ? '' : '1';
+	if ( '' === $values['privacidad'] ) {
+		$errors[] = 'Para enviar el formulario debes aceptar el aviso de privacidad.';
+	}
+
 	if ( ! wp_verify_nonce( $nonce, 'iberoape_enviar_' . $form ) ) {
 		$errors[] = 'La página llevaba mucho tiempo abierta. Vuelve a enviar el formulario.';
 	}
@@ -221,6 +246,8 @@ function iberoape_handle_submit() {
 		foreach ( $values as $name => $value ) {
 			update_post_meta( $post_id, '_ape_' . $name, $value );
 		}
+		// Fecha y hora en que se aceptó el aviso de privacidad.
+		update_post_meta( $post_id, '_ape_privacidad', current_time( 'mysql' ) );
 		if ( 'solicitud' === $form ) {
 			update_post_meta( $post_id, '_ape_estado', 'nueva' );
 		}
@@ -249,6 +276,7 @@ function iberoape_send_notification( $form, $values, $post_id ) {
 	foreach ( iberoape_form_fields( $form ) as $name => $field ) {
 		$lines[] = $field['label'] . ': ' . $values[ $name ];
 	}
+	$lines[] = 'Aviso de privacidad: aceptado';
 	$lines[] = '';
 	$lines[] = 'Verlo en el panel: ' . admin_url( 'post.php?post=' . (int) $post_id . '&action=edit' );
 

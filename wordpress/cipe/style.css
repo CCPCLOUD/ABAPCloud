@@ -1,7 +1,7 @@
 /*
 Theme Name: Consejo Iberoamericano
 Description: Tema de bloques para el Consejo Iberoamericano de Arte, Psicología y Educación. Textos e imágenes editables desde el editor visual.
-Version: 0.4.0
+Version: 0.5.0
 Requires at least: 6.6
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -344,4 +344,19 @@ h1.has-title-medium-font-size {
 	.wp-block-post-content h1 br {
 		display: none;
 	}
+}
+
+/* ---------- Aviso de privacidad (v0.5.0) ---------- */
+.cipe-legal p,
+.cipe-legal li {
+	line-height: 1.55;
+}
+.cipe-legal h2 {
+	margin-top: 32px;
+}
+.cipe-legal ul {
+	padding-left: 1.3em;
+}
+.cipe-legal li + li {
+	margin-top: 6px;
 }

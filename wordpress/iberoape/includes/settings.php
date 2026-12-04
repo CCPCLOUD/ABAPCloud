@@ -17,6 +17,7 @@ function iberoape_default_settings() {
 		'email'   => get_option( 'admin_email' ),
 		'tipos'   => "Educación y formación\nProcesos terapéuticos\nCultura y medioambiente\nDesarrollo social y humano\nPaz, diversidad y equidad\nOtro",
 		'motivos' => "Solicitud de evaluación\nConsulta de un proyecto registrado\nOtro",
+		'privacidad_info' => 'Responsable: Consejo Iberoamericano de Arte, Psicología y Educación. Finalidad: gestionar tu solicitud o consulta. Legitimación: tu consentimiento y, en las solicitudes de aval, el proceso de evaluación que solicitas. Destinatarios: no se ceden datos a terceros, salvo obligación legal. Derechos: acceso, rectificación, supresión y demás derechos que se explican en el aviso de privacidad.',
 	);
 }
 
@@ -71,5 +72,18 @@ function iberoape_sanitize_settings( $input ) {
 		'email'   => $emails ? implode( ', ', $emails ) : get_option( 'admin_email' ),
 		'tipos'   => sanitize_textarea_field( isset( $input['tipos'] ) ? $input['tipos'] : '' ),
 		'motivos' => sanitize_textarea_field( isset( $input['motivos'] ) ? $input['motivos'] : '' ),
+		'privacidad_info' => sanitize_textarea_field( isset( $input['privacidad_info'] ) ? $input['privacidad_info'] : '' ),
 	);
 }
+
+/**
+ * Texto sugerido para la guía de Ajustes → Privacidad de WordPress.
+ */
+function iberoape_privacy_policy_content() {
+	if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+		return;
+	}
+	$content = '<p>Los formularios «Solicitar aval» y «Contacto» guardan en el panel (menú IberoAPE) el nombre, la institución, el correo y el texto enviado, junto con la fecha en que se aceptó el aviso de privacidad, y envían un aviso por correo al equipo. La dirección IP solo se usa de forma temporal (10 minutos) para limitar envíos masivos. El registro de proyectos avalados es público en la web. El plugin no usa cookies ni servicios externos.</p>';
+	wp_add_privacy_policy_content( 'IberoAPE – Registro y formularios', wp_kses_post( $content ) );
+}
+add_action( 'admin_init', 'iberoape_privacy_policy_content' );

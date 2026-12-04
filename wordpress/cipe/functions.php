@@ -305,3 +305,122 @@ function cipe_upgrade_home_040() {
 	);
 }
 add_action( 'admin_init', 'cipe_upgrade_home_040' );
+
+/**
+ * Enlace del pie al aviso de privacidad (desde la versión 0.5.0).
+ *
+ * Apunta siempre a la página elegida en Ajustes → Privacidad y se oculta
+ * mientras esa página no esté publicada.
+ */
+function cipe_privacy_footer_link( $block_content, $block ) {
+	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+	if ( false === strpos( ' ' . $class . ' ', ' cipe-privacy-link ' ) ) {
+		return $block_content;
+	}
+	$url = get_privacy_policy_url();
+	if ( '' === $url ) {
+		return '';
+	}
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	if ( $tags->next_tag( 'a' ) ) {
+		$tags->set_attribute( 'href', $url );
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/paragraph', 'cipe_privacy_footer_link', 10, 2 );
+
+/**
+ * Borrador del aviso de privacidad (desde la versión 0.5.0).
+ *
+ * Crea la página «Aviso de privacidad» como borrador y la marca como página de
+ * privacidad del sitio (Ajustes → Privacidad). Si ya hay una página de
+ * privacidad publicada o editada, no se toca. La «Política de privacidad» de
+ * ejemplo que WordPress crea al instalarse, si nunca se editó, se reutiliza.
+ */
+function cipe_setup_privacy_page() {
+	if ( get_option( 'cipe_privacy_setup_050' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	update_option( 'cipe_privacy_setup_050', 1 );
+
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'cipe/page-aviso-privacidad' );
+	if ( ! $pattern ) {
+		return;
+	}
+
+	$current_id = (int) get_option( 'wp_page_for_privacy_policy' );
+	$current    = $current_id ? get_post( $current_id ) : null;
+	$reuse      = 0;
+
+	if ( $current && 'page' === $current->post_type && 'trash' !== $current->post_status ) {
+		$untouched = 'draft' === $current->post_status && $current->post_modified_gmt === $current->post_date_gmt;
+		if ( ! $untouched ) {
+			return; // Página de privacidad ya publicada o editada: se respeta.
+		}
+		$reuse = $current->ID;
+	}
+
+	$existing = get_page_by_path( 'aviso-de-privacidad' );
+	if ( $existing && 'trash' !== $existing->post_status ) {
+		if ( '' !== trim( $existing->post_content ) ) {
+			update_option( 'wp_page_for_privacy_policy', $existing->ID );
+			return;
+		}
+		$reuse = $existing->ID;
+	}
+
+	$data = array(
+		'post_title'   => 'Aviso de privacidad',
+		'post_name'    => 'aviso-de-privacidad',
+		'post_type'    => 'page',
+		'post_status'  => 'draft',
+		'post_content' => trim( $pattern['content'] ),
+	);
+	if ( $reuse ) {
+		$data['ID'] = $reuse;
+		$page_id    = wp_update_post( $data, true );
+	} else {
+		$page_id = wp_insert_post( $data, true );
+	}
+	if ( ! $page_id || is_wp_error( $page_id ) ) {
+		return;
+	}
+	update_post_meta( $page_id, '_wp_page_template', 'page-no-title' );
+	update_option( 'wp_page_for_privacy_policy', $page_id );
+	set_transient( 'cipe_privacy_setup_notice', $page_id, DAY_IN_SECONDS );
+}
+add_action( 'admin_init', 'cipe_setup_privacy_page' );
+
+/**
+ * Avisos del panel sobre el aviso de privacidad.
+ */
+function cipe_privacy_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$created = get_transient( 'cipe_privacy_setup_notice' );
+	if ( $created ) {
+		delete_transient( 'cipe_privacy_setup_notice' );
+	}
+	$page_id = (int) get_option( 'wp_page_for_privacy_policy' );
+	$page    = $page_id ? get_post( $page_id ) : null;
+	if ( ! $page || 'publish' === $page->post_status ) {
+		return;
+	}
+	// El recordatorio solo sale en el Escritorio y en el listado de Páginas.
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $created && ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'edit-page' ), true ) ) ) {
+		return;
+	}
+	$text = $created
+		? __( 'Se creó el borrador del «Aviso de privacidad». Completa los datos entre [corchetes], revísalo y pulsa Publicar. Hasta entonces no aparecerá en el pie de página ni en los formularios.', 'cipe' )
+		: __( 'El «Aviso de privacidad» está sin publicar. Complétalo y publícalo para que aparezca en el pie de página y en los formularios.', 'cipe' );
+	printf(
+		'<div class="notice notice-%s"><p>%s <a href="%s">%s</a></p></div>',
+		$created ? 'success' : 'warning',
+		esc_html( $text ),
+		esc_url( get_edit_post_link( $page_id ) ),
+		esc_html__( 'Editar el aviso de privacidad', 'cipe' )
+	);
+}
+add_action( 'admin_notices', 'cipe_privacy_notice' );

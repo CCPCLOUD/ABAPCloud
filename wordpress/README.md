@@ -32,6 +32,12 @@ Para actualizar más adelante repite los pasos: WordPress ofrecerá **Reemplazar
 páginas, diseño, plugins ni ajustes. Los demás roles (Editor, Autor…) no tienen acceso. Los visitantes de la web solo
 pueden buscar en el registro y enviar formularios.
 
+**Aviso de privacidad** (desde el tema 0.5.0 y el plugin 1.2.0): el tema crea la página **Aviso de privacidad** como
+**borrador**, con un texto base para España (RGPD y LOPDGDD), y la marca en **Ajustes → Privacidad**. Hay que completar
+los datos entre [corchetes], revisarlo con asesoría legal y **publicarlo**. Una vez publicado, aparece el enlace en el pie
+de página y en la casilla obligatoria «He leído y acepto el aviso de privacidad» de los formularios. Cada solicitud y
+mensaje guarda la fecha de aceptación. El texto breve bajo la casilla se cambia en **IberoAPE → Ajustes**.
+
 Los formularios tienen protección contra spam (campo trampa, tiempo mínimo y límite de envíos por IP).
 Lo enviado **siempre** queda guardado en el panel aunque el aviso por correo no llegue.
 En Local los correos se ven en **Tools → Mailpit**; en AWS hará falta configurar un servicio de envío (SMTP).
@@ -69,6 +75,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **0.5.0** (+ plugin IberoAPE 1.2.0) – Página «Aviso de privacidad» (borrador para España), enlace en el pie de página, casilla de aceptación obligatoria en los formularios con fecha guardada e información básica de privacidad editable.
 - **Plugin IberoAPE 1.1.0** – Nuevo rol «Gestor del registro»; el registro, las solicitudes y los mensajes solo los gestionan ese rol y el Administrador.
 - **0.4.0** (+ plugin IberoAPE 1.0.0) – Páginas Quiénes somos, Cuerpo colegiado, Solicitar aval, Consultar registro y Contacto según Figma; formularios y registro funcionales; ancho de contenido 1126 px; ajustes finos de espacios del Inicio (solo si no se había editado).
 - **0.3.0** – Logotipo definitivo (SVG redibujado del original) y título de portada ajustado a las medidas del diseño (60 px).

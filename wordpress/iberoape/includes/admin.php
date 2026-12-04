@@ -55,6 +55,13 @@ function iberoape_render_settings_page() {
 						<p class="description">Opciones del desplegable «Motivo de consulta» en Contacto. Una por línea.</p>
 					</td>
 				</tr>
+				<tr>
+					<th scope="row"><label for="ape-privacidad-info">Información básica de privacidad</label></th>
+					<td>
+						<textarea id="ape-privacidad-info" class="large-text" rows="5" name="iberoape_settings[privacidad_info]"><?php echo esc_textarea( iberoape_get_setting( 'privacidad_info' ) ); ?></textarea>
+						<p class="description">Texto breve que aparece en letra pequeña bajo la casilla de aceptación de los formularios (primera capa informativa del RGPD). Déjalo vacío para no mostrarlo. El aviso completo es la página elegida en <a href="<?php echo esc_url( admin_url( 'options-privacy.php' ) ); ?>">Ajustes → Privacidad</a>.</p>
+					</td>
+				</tr>
 			</table>
 			<?php submit_button( 'Guardar ajustes' ); ?>
 		</form>
@@ -126,6 +133,9 @@ function iberoape_render_readonly_box( $post ) {
 		echo '<tr><th style="width:180px">' . esc_html( $label ) . '</th><td>' . $value_html . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	echo '<tr><th>Recibido</th><td>' . esc_html( get_the_date( 'd/m/Y H:i', $post ) ) . '</td></tr>';
+	$privacidad = iberoape_meta( $post->ID, 'privacidad' );
+	$privacidad = $privacidad ? 'Aceptado el ' . mysql2date( 'd/m/Y H:i', $privacidad ) : 'Sin registro (enviado antes de la versión 1.2.0)';
+	echo '<tr><th>Aviso de privacidad</th><td>' . esc_html( $privacidad ) . '</td></tr>';
 	echo '</tbody></table>';
 }
 
