@@ -25,7 +25,12 @@ Para actualizar más adelante repite los pasos: WordPress ofrecerá **Reemplazar
 - **Registro de proyectos / Añadir proyecto**: alta de cada proyecto avalado (nombre, número de registro, institución, alcance, fechas y estado). Aparece en el buscador de *Consultar registro* y en el del Inicio. Si la vigencia terminó, la web muestra «Vencido» automáticamente.
 - **Solicitudes de aval**: lo que llega desde *Solicitar aval*. Cada una tiene un **Estado** (Nueva, Documentación, Evaluación, Dictamen…) y **Notas internas**.
 - **Mensajes de contacto**: lo que llega desde *Contacto*.
-- **Ajustes**: correo que recibe los avisos y opciones de los desplegables (tipos de proyecto y motivos de consulta).
+- **Ajustes** (solo Administrador): correo que recibe los avisos y opciones de los desplegables (tipos de proyecto y motivos de consulta).
+
+**Quién puede gestionarlo** (desde la versión 1.1.0 del plugin): solo el **Administrador** y los usuarios con el rol
+**Gestor del registro**. Este rol ve únicamente el menú IberoAPE (registro, solicitudes y mensajes); no puede tocar
+páginas, diseño, plugins ni ajustes. Los demás roles (Editor, Autor…) no tienen acceso. Los visitantes de la web solo
+pueden buscar en el registro y enviar formularios.
 
 Los formularios tienen protección contra spam (campo trampa, tiempo mínimo y límite de envíos por IP).
 Lo enviado **siempre** queda guardado en el panel aunque el aviso por correo no llegue.
@@ -64,6 +69,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **Plugin IberoAPE 1.1.0** – Nuevo rol «Gestor del registro»; el registro, las solicitudes y los mensajes solo los gestionan ese rol y el Administrador.
 - **0.4.0** (+ plugin IberoAPE 1.0.0) – Páginas Quiénes somos, Cuerpo colegiado, Solicitar aval, Consultar registro y Contacto según Figma; formularios y registro funcionales; ancho de contenido 1126 px; ajustes finos de espacios del Inicio (solo si no se había editado).
 - **0.3.0** – Logotipo definitivo (SVG redibujado del original) y título de portada ajustado a las medidas del diseño (60 px).
 - **0.2.0** – El Inicio pasa a ser una página normal (se crea y configura sola). Nueva plantilla *Página sin título*, patrón *Inicio – Página completa*, imagen de vista previa del tema y pie de página siempre abajo.

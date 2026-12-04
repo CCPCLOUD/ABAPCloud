@@ -80,6 +80,9 @@ function iberoape_register_post_types() {
 		'has_archive'         => false,
 		'rewrite'             => false,
 		'supports'            => array( 'title' ),
+		// Permisos propios: solo el Administrador y el Gestor del registro.
+		'capability_type'     => array( 'ape_item', 'ape_items' ),
+		'map_meta_cap'        => true,
 	);
 
 	register_post_type(
@@ -107,9 +110,7 @@ function iberoape_register_post_types() {
 	);
 
 	$read_only = array(
-		'capability_type' => 'post',
-		'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
-		'map_meta_cap'    => true,
+		'capabilities' => array( 'create_posts' => 'do_not_allow' ),
 	);
 
 	register_post_type(
@@ -183,3 +184,50 @@ function iberoape_estado_publico( $post_id ) {
 	}
 	return isset( $estados[ $estado ] ) ? $estados[ $estado ] : '';
 }
+
+/**
+ * Permisos para gestionar el registro, las solicitudes y los mensajes.
+ */
+function iberoape_caps() {
+	return array(
+		'edit_ape_items',
+		'edit_others_ape_items',
+		'edit_published_ape_items',
+		'edit_private_ape_items',
+		'publish_ape_items',
+		'read_private_ape_items',
+		'delete_ape_items',
+		'delete_others_ape_items',
+		'delete_published_ape_items',
+		'delete_private_ape_items',
+	);
+}
+
+/**
+ * Crea el rol «Gestor del registro» y da los permisos al Administrador.
+ *
+ * Se ejecuta al activar el plugin y también al actualizarlo subiendo un ZIP
+ * nuevo (en ese caso WordPress no vuelve a «activar» el plugin).
+ */
+function iberoape_setup_roles() {
+	if ( get_option( 'iberoape_roles_version' ) === IBEROAPE_VERSION ) {
+		return;
+	}
+	$caps = iberoape_caps();
+
+	remove_role( 'ape_gestor' );
+	add_role(
+		'ape_gestor',
+		'Gestor del registro',
+		array_merge( array( 'read' => true ), array_fill_keys( $caps, true ) )
+	);
+
+	$admin = get_role( 'administrator' );
+	if ( $admin ) {
+		foreach ( $caps as $cap ) {
+			$admin->add_cap( $cap );
+		}
+	}
+	update_option( 'iberoape_roles_version', IBEROAPE_VERSION );
+}
+add_action( 'init', 'iberoape_setup_roles', 5 );
