@@ -70,6 +70,8 @@ function iberoape_register_blocks() {
 			'attributes'      => array(
 				'placeholder'    => $text,
 				'mostrarEjemplo' => array( 'type' => 'boolean', 'default' => true ),
+				'mostrarTodos'   => array( 'type' => 'boolean', 'default' => true ),
+				'botonTodos'     => $text,
 			),
 			'supports'        => array( 'html' => false, 'align' => array( 'wide' ), 'spacing' => array( 'margin' => true ) ),
 			'render_callback' => function ( $attrs ) {

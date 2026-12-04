@@ -22,7 +22,7 @@ Para actualizar más adelante repite los pasos: WordPress ofrecerá **Reemplazar
 
 ## Plugin IberoAPE (menú **IberoAPE** del panel)
 
-- **Registro de proyectos / Añadir proyecto**: alta de cada proyecto avalado (nombre, número de registro, institución, alcance, fechas y estado). Aparece en el buscador de *Consultar registro* y en el del Inicio. Si la vigencia terminó, la web muestra «Vencido» automáticamente.
+- **Registro de proyectos / Añadir proyecto**: alta de cada proyecto avalado (nombre, número de registro, institución, alcance, fechas y estado). Aparece en el buscador de *Consultar registro* y en el del Inicio. Si la vigencia terminó, la web muestra «Vencido» automáticamente. Debajo del buscador hay un botón **Ver todos los registros** que muestra la tabla completa (ordenada por número de registro); el nombre de cada proyecto abre su ficha. El botón se puede ocultar o cambiar de texto en el panel lateral del bloque *Buscador del registro*.
 - **Solicitudes de aval**: lo que llega desde *Solicitar aval*. Cada una tiene un **Estado** (Nueva, Documentación, Evaluación, Dictamen…) y **Notas internas**.
 - **Mensajes de contacto**: lo que llega desde *Contacto*.
 - **Ajustes** (solo Administrador): correo que recibe los avisos y opciones de los desplegables (tipos de proyecto y motivos de consulta).
@@ -76,6 +76,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **Plugin IberoAPE 1.4.0** – Botón «Ver todos los registros» debajo del buscador: muestra todos los proyectos publicados en una tabla (en móvil, una tarjeta por proyecto) y «Ocultar el listado» para cerrarla.
 - **0.7.2** – Un punto menos: todos los títulos de bloque (portada incluida) a 36 px y todos los textos «Grande» a 22 px. Los botones se quedan en 24 px.
 - **0.7.1** – Apartado «Embajadoras» en Cuerpo colegiado: cinco tarjetas con foto, país, nombre, formación y trayectoria desplegable («Ver trayectoria»). Sustituye a las tres tarjetas de ejemplo si no se habían editado. Fotos copiadas a la Biblioteca de medios.
 - **0.7.0** – Ficha de la Directora General (foto, cargo, formación y biografía) en la sección Cuerpo colegiado, antes de las tarjetas de miembros. La foto se copia a la Biblioteca de medios para poder cambiarla desde el editor.

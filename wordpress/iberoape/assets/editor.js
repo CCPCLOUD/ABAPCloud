@@ -90,7 +90,9 @@
 		description: 'Caja de búsqueda y fichas de los proyectos del registro (IberoAPE → Registro).',
 		attributes: {
 			placeholder: { type: 'string', default: '' },
-			mostrarEjemplo: { type: 'boolean', default: true }
+			mostrarEjemplo: { type: 'boolean', default: true },
+			mostrarTodos: { type: 'boolean', default: true },
+			botonTodos: { type: 'string', default: '' }
 		},
 		supports: { html: false, align: [ 'wide' ], spacing: { margin: true } },
 		edit: function ( props ) {
@@ -114,6 +116,17 @@
 							label: 'Mostrar ficha de ejemplo antes de buscar',
 							checked: a.mostrarEjemplo,
 							onChange: function ( v ) { props.setAttributes( { mostrarEjemplo: v } ); }
+						} ),
+						el( ToggleControl, {
+							label: 'Mostrar el botón «Ver todos los registros»',
+							checked: a.mostrarTodos,
+							onChange: function ( v ) { props.setAttributes( { mostrarTodos: v } ); }
+						} ),
+						a.mostrarTodos && el( TextControl, {
+							label: 'Texto del botón',
+							placeholder: 'Ver todos los registros',
+							value: a.botonTodos,
+							onChange: function ( v ) { props.setAttributes( { botonTodos: v } ); }
 						} )
 					)
 				),

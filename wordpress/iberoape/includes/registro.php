@@ -103,6 +103,8 @@ function iberoape_render_registro( $attrs = array() ) {
 		array(
 			'placeholder'  => 'Nombre del proyecto, institución o número de registro.',
 			'mostrarEjemplo' => true,
+			'mostrarTodos'   => true,
+			'botonTodos'     => 'Ver todos los registros',
 		)
 	);
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- búsqueda pública (GET).
@@ -131,8 +133,101 @@ function iberoape_render_registro( $attrs = array() ) {
 			$html .= '<div class="ape-empty" role="status">' . iberoape_icon_search() . '<p>No se encontraron registros con los datos ingresados.</p></div>';
 		}
 	}
+	if ( $attrs['mostrarTodos'] ) {
+		$html .= iberoape_render_todos( $attrs );
+	}
 	$html .= '</div>';
 	return $html;
+}
+
+/**
+ * Todos los registros publicados, ordenados por número de registro.
+ *
+ * @return int[]
+ */
+function iberoape_todos_registros() {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'ape_registro',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+			'no_found_rows'  => true,
+		)
+	);
+	usort(
+		$ids,
+		function ( $a, $b ) {
+			$na = iberoape_meta( $a, 'numero' );
+			$nb = iberoape_meta( $b, 'numero' );
+			if ( '' === $na || '' === $nb ) {
+				return ( '' === $na ) - ( '' === $nb );
+			}
+			return strnatcasecmp( $na, $nb );
+		}
+	);
+	return array_map( 'intval', $ids );
+}
+
+/**
+ * Botón «Ver todos los registros» y, si se pidió, la tabla con todos.
+ */
+function iberoape_render_todos( $attrs ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- consulta pública (GET).
+	$abierto = isset( $_GET['registros'] ) && 'todos' === $_GET['registros'];
+	$base    = get_permalink() ? get_permalink() : home_url( '/' );
+	$texto   = '' !== trim( (string) $attrs['botonTodos'] ) ? $attrs['botonTodos'] : 'Ver todos los registros';
+
+	$html = '<div class="ape-todos" id="ape-registro-todos">';
+	if ( ! $abierto ) {
+		$html .= '<p class="ape-todos__action"><a class="ape-todos__button" href="' . esc_url( add_query_arg( 'registros', 'todos', $base ) ) . '#ape-registro-todos">' . esc_html( $texto ) . '</a></p>';
+		return $html . '</div>';
+	}
+
+	$ids = iberoape_todos_registros();
+	if ( ! $ids ) {
+		$html .= '<div class="ape-empty" role="status"><p>Todavía no hay proyectos en el registro.</p></div>';
+	} else {
+		$html .= '<p class="ape-registro__count" role="status">' . esc_html( sprintf( 1 === count( $ids ) ? '%d proyecto en el registro' : '%d proyectos en el registro', count( $ids ) ) ) . '</p>';
+		$cols  = array(
+			'proyecto'    => 'Proyecto o programa',
+			'institucion' => 'Institución responsable',
+			'numero'      => 'Número de registro',
+			'fecha'       => 'Fecha de emisión',
+			'estado'      => 'Estado',
+		);
+		$html .= '<div class="ape-tabla-wrap"><table class="ape-tabla"><thead><tr>';
+		foreach ( $cols as $label ) {
+			$html .= '<th scope="col">' . esc_html( $label ) . '</th>';
+		}
+		$html .= '</tr></thead><tbody>';
+		foreach ( $ids as $id ) {
+			$numero = iberoape_meta( $id, 'numero' );
+			$titulo = esc_html( get_the_title( $id ) );
+			if ( '' !== $numero ) {
+				// El nombre abre la ficha completa de ese proyecto.
+				$titulo = '<a href="' . esc_url( add_query_arg( 'registro', rawurlencode( $numero ), $base ) ) . '#ape-registro">' . $titulo . '</a>';
+			}
+			$celdas = array(
+				'proyecto'    => $titulo,
+				'institucion' => esc_html( iberoape_meta( $id, 'institucion' ) ),
+				'numero'      => esc_html( $numero ),
+				'fecha'       => esc_html( iberoape_fecha( iberoape_meta( $id, 'fecha_emision' ) ) ),
+				'estado'      => esc_html( iberoape_estado_publico( $id ) ),
+			);
+			$html .= '<tr>';
+			foreach ( $celdas as $key => $value ) {
+				$tag   = 'proyecto' === $key ? 'th scope="row"' : 'td';
+				$html .= '<' . $tag . ' data-label="' . esc_attr( $cols[ $key ] ) . '">' . ( '' !== $value ? $value : '—' ) . '</' . strtok( $tag, ' ' ) . '>';
+			}
+			$html .= '</tr>';
+		}
+		$html .= '</tbody></table></div>';
+	}
+	$html .= '<p class="ape-todos__action"><a class="ape-todos__button" href="' . esc_url( remove_query_arg( 'registros', $base ) ) . '#ape-registro">Ocultar el listado</a></p>';
+	return $html . '</div>';
 }
 
 /**
