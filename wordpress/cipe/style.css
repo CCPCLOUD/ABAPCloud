@@ -1,7 +1,7 @@
 /*
 Theme Name: Consejo Iberoamericano
 Description: Tema de bloques para el Consejo Iberoamericano de Arte, Psicología y Educación. Textos e imágenes editables desde el editor visual.
-Version: 0.3.0
+Version: 0.4.0
 Requires at least: 6.6
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -193,4 +193,155 @@ Text Domain: cipe
 }
 .wp-site-blocks > main {
 	flex: 1 0 auto;
+}
+
+/* ---------- Anchos (v0.4.0: contenido a 1126 px como en Figma) ---------- */
+/* Borde izquierdo del área de contenido, para alinear a la izquierda
+   bloques más estrechos que ese ancho. */
+.wp-site-blocks {
+	--cipe-content-start: max(0px, calc((100% - var(--wp--style--global--content-size, 1126px)) / 2));
+}
+.wp-block-search.cipe-search {
+	max-width: 1035px;
+	margin-left: var(--cipe-content-start) !important;
+}
+.cipe-steps {
+	max-width: 1089px;
+	margin-left: var(--cipe-content-start) !important;
+}
+@media (min-width: 1200px) {
+	.cipe-steps {
+		margin-left: calc(var(--cipe-content-start) - 40px) !important;
+	}
+}
+
+/* ---------- Páginas interiores ---------- */
+.cipe-lead {
+	line-height: 1.27;
+}
+.cipe-text-col p {
+	line-height: 1.45;
+}
+.cipe-text-col {
+	max-width: 900px;
+	margin-left: var(--cipe-content-start) !important;
+}
+/* Línea separadora fina */
+.wp-block-separator.cipe-rule {
+	max-width: 984px;
+	margin-left: var(--cipe-content-start) !important;
+	border: 0;
+	border-top: 1px solid var(--wp--preset--color--contrast);
+	opacity: 1;
+}
+
+/* Tarjetas del cuerpo colegiado */
+.cipe-members {
+	max-width: 1068px;
+	margin-left: var(--cipe-content-start) !important;
+}
+.cipe-member {
+	height: 100%;
+	box-sizing: border-box;
+	border: 2px solid var(--wp--preset--color--soft);
+}
+.cipe-member .cipe-member-photo {
+	margin: 0;
+}
+.cipe-member .cipe-member-photo img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 332 / 267;
+	height: auto;
+	object-fit: cover;
+	background: var(--wp--preset--color--soft);
+}
+.cipe-member-info {
+	padding: 30px 20px 32px;
+}
+.cipe-member-info > p:first-child {
+	margin-top: 0;
+}
+.cipe-member-info > p:last-child {
+	margin-bottom: 0;
+}
+
+/* Pasos del proceso (Solicitar aval) */
+.cipe-process {
+	max-width: 1100px;
+}
+.cipe-process > .wp-block-column {
+	position: relative;
+	text-align: center;
+}
+.cipe-process > .wp-block-column:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 25px;
+	left: calc(50% + 26px);
+	width: calc(100% - 52px);
+	height: 2px;
+	background: var(--wp--preset--color--contrast);
+}
+.cipe-process-number {
+	box-sizing: border-box;
+	width: 52px;
+	height: 52px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.cipe-process-number.is-outline {
+	border: 2px solid var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base);
+}
+.cipe-process-number p {
+	margin: 0;
+	line-height: 1;
+}
+@media (min-width: 1200px) {
+	.cipe-process {
+		margin-left: calc(var(--cipe-content-start) - 35px) !important;
+	}
+}
+.cipe-process > .wp-block-column > p {
+	margin-top: 5px;
+}
+/* Títulos de una línea larga (Solicitar aval) */
+h1.has-title-medium-font-size {
+	letter-spacing: -0.01em;
+}
+@media (max-width: 781px) {
+	.cipe-process {
+		flex-wrap: nowrap !important;
+	}
+	.cipe-process > .wp-block-column {
+		flex-basis: 25% !important;
+	}
+	.cipe-process > .wp-block-column p.has-large-font-size {
+		font-size: 11px !important;
+		hyphens: none;
+		overflow-wrap: normal;
+		word-break: keep-all;
+	}
+}
+
+/* Línea de correo (Contacto) */
+.cipe-contact-line figure {
+	margin: 0;
+}
+.cipe-contact-line p {
+	margin: 0;
+}
+
+/* En móvil, los saltos de línea pensados para escritorio no se aplican */
+@media (max-width: 781px) {
+	.cipe-lead br,
+	.cipe-text-col br,
+	.wp-block-post-content h1 br {
+		display: none;
+	}
 }

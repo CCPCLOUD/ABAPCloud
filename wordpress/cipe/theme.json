@@ -34,6 +34,16 @@
 					"color": "#B39A61"
 				},
 				{
+					"slug": "muted",
+					"name": "Verde grisáceo",
+					"color": "#5A7981"
+				},
+				{
+					"slug": "soft",
+					"name": "Gris claro",
+					"color": "#E9E8E3"
+				},
+				{
 					"slug": "contrast",
 					"name": "Texto",
 					"color": "#303538"
@@ -41,7 +51,7 @@
 			]
 		},
 		"layout": {
-			"contentSize": "1035px",
+			"contentSize": "1126px",
 			"wideSize": "1280px"
 		},
 		"spacing": {
@@ -115,12 +125,18 @@
 					"fluid": false
 				},
 				{
+					"slug": "medium-large",
+					"name": "Intermedio",
+					"size": "20px",
+					"fluid": false
+				},
+				{
 					"slug": "large",
 					"name": "Grande",
-					"size": "24px",
+					"size": "25px",
 					"fluid": {
 						"min": "20px",
-						"max": "24px"
+						"max": "25px"
 					}
 				},
 				{
@@ -130,6 +146,15 @@
 					"fluid": {
 						"min": "22px",
 						"max": "30px"
+					}
+				},
+				{
+					"slug": "title-medium",
+					"name": "Título mediano",
+					"size": "50px",
+					"fluid": {
+						"min": "32px",
+						"max": "50px"
 					}
 				},
 				{
@@ -175,7 +200,7 @@
 			"h1": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--xx-large)",
-					"lineHeight": "1.07",
+					"lineHeight": "1.05",
 					"letterSpacing": "0"
 				}
 			},

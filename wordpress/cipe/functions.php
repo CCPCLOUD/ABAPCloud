@@ -163,3 +163,145 @@ function cipe_home_setup_notice() {
 	);
 }
 add_action( 'admin_notices', 'cipe_home_setup_notice' );
+
+/**
+ * Páginas del menú con su diseño (desde la versión 0.4.0): slug => patrón.
+ */
+function cipe_menu_pages() {
+	return array(
+		'quienes-somos'      => array( 'Quiénes somos', 'cipe/page-quienes-somos' ),
+		'cuerpo-colegiado'   => array( 'Cuerpo colegiado', 'cipe/page-cuerpo-colegiado' ),
+		'solicitar-aval'     => array( 'Solicitar aval', 'cipe/page-solicitar-aval' ),
+		'consultar-registro' => array( 'Consultar registro', 'cipe/page-consultar-registro' ),
+		'contacto'           => array( 'Contacto', 'cipe/page-contacto' ),
+	);
+}
+
+/**
+ * Configuración única de las páginas del menú (desde la versión 0.4.0).
+ *
+ * Rellena con su diseño las páginas del menú que estén vacías (y crea las que
+ * falten). Nunca toca una página que ya tenga contenido.
+ */
+function cipe_setup_menu_pages() {
+	if ( get_option( 'cipe_pages_setup_040' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	update_option( 'cipe_pages_setup_040', 1 );
+
+	$registry = WP_Block_Patterns_Registry::get_instance();
+	$done     = array();
+
+	foreach ( cipe_menu_pages() as $slug => $info ) {
+		list( $title, $pattern_slug ) = $info;
+		$pattern = $registry->get_registered( $pattern_slug );
+		if ( ! $pattern ) {
+			continue;
+		}
+		$content = trim( $pattern['content'] );
+		$page    = get_page_by_path( $slug );
+
+		if ( $page && '' !== trim( $page->post_content ) ) {
+			continue; // Ya tiene contenido: no se toca.
+		}
+
+		if ( $page ) {
+			wp_update_post(
+				array(
+					'ID'           => $page->ID,
+					'post_content' => $content,
+				)
+			);
+			$page_id = $page->ID;
+		} else {
+			$page_id = wp_insert_post(
+				array(
+					'post_title'   => $title,
+					'post_name'    => $slug,
+					'post_type'    => 'page',
+					'post_status'  => 'publish',
+					'post_content' => $content,
+				)
+			);
+		}
+		if ( $page_id && ! is_wp_error( $page_id ) ) {
+			update_post_meta( $page_id, '_wp_page_template', 'page-no-title' );
+			$done[] = $title;
+		}
+	}
+
+	if ( $done ) {
+		set_transient( 'cipe_pages_setup_notice', $done, DAY_IN_SECONDS );
+	}
+}
+add_action( 'admin_init', 'cipe_setup_menu_pages' );
+
+/**
+ * Avisos del panel: páginas rellenadas y plugin IberoAPE necesario.
+ */
+function cipe_pages_setup_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$done = get_transient( 'cipe_pages_setup_notice' );
+	if ( $done ) {
+		delete_transient( 'cipe_pages_setup_notice' );
+		printf(
+			'<div class="notice notice-success is-dismissible"><p>%s <strong>%s</strong>.</p></div>',
+			esc_html__( 'Listo: se aplicó el diseño a estas páginas:', 'cipe' ),
+			esc_html( implode( ', ', $done ) )
+		);
+	}
+	if ( ! function_exists( 'iberoape_render_form' ) ) {
+		printf(
+			'<div class="notice notice-warning"><p>%s</p></div>',
+			esc_html__( 'El tema necesita el plugin «IberoAPE – Registro y formularios» para los formularios y el buscador del registro. Instálalo y actívalo en Plugins → Añadir nuevo plugin → Subir plugin.', 'cipe' )
+		);
+	}
+}
+add_action( 'admin_notices', 'cipe_pages_setup_notice' );
+
+/**
+ * Contenido de la página de Inicio según los patrones actuales del tema.
+ */
+function cipe_home_content() {
+	$registry = WP_Block_Patterns_Registry::get_instance();
+	$content  = '';
+	foreach ( array( 'cipe/home-hero', 'cipe/home-steps', 'cipe/home-search' ) as $slug ) {
+		$pattern = $registry->get_registered( $slug );
+		if ( $pattern ) {
+			$content .= trim( $pattern['content'] ) . "\n\n";
+		}
+	}
+	return $content;
+}
+
+/**
+ * Ajuste de espacios del Inicio (versión 0.4.0).
+ *
+ * Solo se aplica si la página de Inicio sigue exactamente como la creó la
+ * versión 0.2.0; si ya la editaste, no se toca.
+ */
+function cipe_upgrade_home_040() {
+	if ( get_option( 'cipe_home_upgrade_040' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	update_option( 'cipe_home_upgrade_040', 1 );
+
+	$front_id = (int) get_option( 'page_on_front' );
+	$page     = $front_id ? get_post( $front_id ) : null;
+	if ( ! $page ) {
+		return;
+	}
+	$original_020 = '9ebbe80b1c61bf02382372852debe8ac';
+	if ( md5( preg_replace( '/\s+/', '', $page->post_content ) ) !== $original_020 ) {
+		return;
+	}
+	wp_update_post(
+		array(
+			'ID'           => $page->ID,
+			'post_content' => cipe_home_content(),
+		)
+	);
+}
+add_action( 'admin_init', 'cipe_upgrade_home_040' );

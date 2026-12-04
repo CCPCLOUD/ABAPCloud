@@ -6,15 +6,15 @@
  * Description: Título principal, texto de introducción y dos botones.
  */
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"16px","bottom":"40px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull" style="padding-top:16px;padding-bottom:40px">
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"7px","bottom":"20px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:7px;padding-bottom:20px">
 	<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group">
 	<!-- wp:heading {"level":1,"style":{"layout":{"selfStretch":"fit"}},"className":"cipe-hero-title"} -->
 	<h1 class="wp-block-heading cipe-hero-title">Las artes al servicio del desarrollo humano</h1>
 	<!-- /wp:heading -->
-	<!-- wp:paragraph {"className":"cipe-hero-lead","style":{"spacing":{"margin":{"top":"36px"}}},"fontSize":"x-large"} -->
-	<p class="cipe-hero-lead has-x-large-font-size" style="margin-top:36px">Evaluamos y otorgamos avales a proyectos que integran las artes en la educación y el desarrollo social y humano.</p>
+	<!-- wp:paragraph {"className":"cipe-hero-lead","style":{"spacing":{"margin":{"top":"30px"}}},"fontSize":"x-large"} -->
+	<p class="cipe-hero-lead has-x-large-font-size" style="margin-top:30px">Evaluamos y otorgamos avales a proyectos que integran las artes en la educación y el desarrollo social y humano.</p>
 	<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

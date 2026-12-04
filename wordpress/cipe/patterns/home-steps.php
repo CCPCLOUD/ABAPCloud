@@ -6,13 +6,13 @@
  * Description: Frase de introducción y los tres pasos para obtener un aval.
  */
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"40px","bottom":"40px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull" style="padding-top:40px;padding-bottom:40px">
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"25px","bottom":"13px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:25px;padding-bottom:13px">
 	<!-- wp:paragraph {"fontSize":"large"} -->
 	<p class="has-large-font-size">Reconocemos iniciativas de la sociedad civil con valor social.</p>
 	<!-- /wp:paragraph -->
-	<!-- wp:columns {"className":"cipe-steps","style":{"spacing":{"margin":{"top":"28px"},"blockGap":{"left":"0","top":"40px"}}}} -->
-	<div class="wp-block-columns cipe-steps" style="margin-top:28px">
+	<!-- wp:columns {"className":"cipe-steps","style":{"spacing":{"margin":{"top":"38px"},"blockGap":{"left":"0","top":"40px"}}}} -->
+	<div class="wp-block-columns cipe-steps" style="margin-top:38px">
 		<!-- wp:column {"style":{"spacing":{"blockGap":"16px"}}} -->
 		<div class="wp-block-column">
 			<!-- wp:group {"className":"cipe-step-number","backgroundColor":"primary","textColor":"base","layout":{"type":"default"}} -->

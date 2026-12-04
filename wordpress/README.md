@@ -3,13 +3,33 @@
 Tema de bloques hecho a partir del diseño de Figma ("Inicio – desk", 1440 px).
 Todos los textos, botones e imágenes se editan desde el editor visual de WordPress.
 
-## Instalar en LocalWP
+## Qué hay en esta carpeta
 
-1. Descarga **`cipe.zip`** (está en esta misma carpeta del repositorio, botón *Download raw file*).
-2. En tu sitio de LocalWP abre **WP Admin → Apariencia → Temas → Añadir nuevo tema → Subir tema**.
-3. Elige `cipe.zip`, pulsa **Instalar ahora** y después **Activar**.
+| Archivo | Qué es |
+| --- | --- |
+| `cipe.zip` | **Tema** (diseño): cabecera, páginas, colores, tipografía |
+| `iberoape.zip` | **Plugin** (funciones): formularios, registro de proyectos y buscador |
 
-Para actualizarlo más adelante repite los pasos: WordPress te ofrecerá **Reemplazar el actual por el subido**.
+El tema necesita el plugin para los formularios y el buscador del registro.
+
+## Instalar / actualizar en LocalWP
+
+1. **Plugin primero:** **Plugins → Añadir nuevo plugin → Subir plugin** → `iberoape.zip` → **Instalar ahora** → **Activar**.
+2. **Tema:** **Apariencia → Temas → Añadir nuevo tema → Subir tema** → `cipe.zip` → **Instalar ahora** → **Reemplazar el actual por el subido** (o **Activar** si es la primera vez).
+3. Abre cualquier pantalla del panel: el tema aplica solo el diseño a las páginas del menú que estén **vacías** (nunca toca una página con contenido).
+
+Para actualizar más adelante repite los pasos: WordPress ofrecerá **Reemplazar el actual por el subido**.
+
+## Plugin IberoAPE (menú **IberoAPE** del panel)
+
+- **Registro de proyectos / Añadir proyecto**: alta de cada proyecto avalado (nombre, número de registro, institución, alcance, fechas y estado). Aparece en el buscador de *Consultar registro* y en el del Inicio. Si la vigencia terminó, la web muestra «Vencido» automáticamente.
+- **Solicitudes de aval**: lo que llega desde *Solicitar aval*. Cada una tiene un **Estado** (Nueva, Documentación, Evaluación, Dictamen…) y **Notas internas**.
+- **Mensajes de contacto**: lo que llega desde *Contacto*.
+- **Ajustes**: correo que recibe los avisos y opciones de los desplegables (tipos de proyecto y motivos de consulta).
+
+Los formularios tienen protección contra spam (campo trampa, tiempo mínimo y límite de envíos por IP).
+Lo enviado **siempre** queda guardado en el panel aunque el aviso por correo no llegue.
+En Local los correos se ven en **Tools → Mailpit**; en AWS hará falta configurar un servicio de envío (SMTP).
 
 ## Editar la página de Inicio
 
@@ -33,16 +53,18 @@ Haz clic en cualquier texto para cambiarlo y pulsa **Guardar**.
 | `cipe/functions.php` | Carga de estilos, estilos de botón y marca del menú activo |
 | `cipe/parts/` | Cabecera y pie de página |
 | `cipe/templates/` | Plantillas: página, página sin título y listado |
-| `cipe/patterns/` | Secciones de la página de Inicio |
+| `cipe/patterns/` | Secciones del Inicio y diseño de cada página del menú |
+| `iberoape/` | Código del plugin (formularios, registro, buscador) |
 
-## Volver a generar el ZIP
+## Volver a generar los ZIP
 
 ```bash
-cd wordpress && rm -f cipe.zip && zip -r cipe.zip cipe -x '*.DS_Store'
+cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Store' && zip -r iberoape.zip iberoape -x '*.DS_Store'
 ```
 
 ## Historial de versiones
 
+- **0.4.0** (+ plugin IberoAPE 1.0.0) – Páginas Quiénes somos, Cuerpo colegiado, Solicitar aval, Consultar registro y Contacto según Figma; formularios y registro funcionales; ancho de contenido 1126 px; ajustes finos de espacios del Inicio (solo si no se había editado).
 - **0.3.0** – Logotipo definitivo (SVG redibujado del original) y título de portada ajustado a las medidas del diseño (60 px).
 - **0.2.0** – El Inicio pasa a ser una página normal (se crea y configura sola). Nueva plantilla *Página sin título*, patrón *Inicio – Página completa*, imagen de vista previa del tema y pie de página siempre abajo.
 - **0.1.0** – Primera versión: cabecera, menú y página de Inicio.

@@ -1,0 +1,288 @@
+/* IberoAPE – formularios, buscador y fichas del registro.
+   Usa los colores del tema activo y tiene valores de respaldo. */
+
+.ape-form,
+.ape-registro {
+	--ape-primary: var(--wp--preset--color--primary, #224e5b);
+	--ape-text: var(--wp--preset--color--contrast, #303538);
+	--ape-base: var(--wp--preset--color--base, #f7f5ef);
+	--ape-soft: #e9e8e3;
+	--ape-placeholder: #8f9396;
+	color: var(--ape-text);
+}
+
+/* ---------- Formularios ---------- */
+.ape-form__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 58px;
+	row-gap: 16px;
+}
+.ape-field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.ape-field--full {
+	grid-column: 1 / -1;
+}
+.ape-field label {
+	font-size: 25px;
+	line-height: 1.1;
+}
+.ape-input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 55px;
+	margin: 0;
+	padding: 12px 20px;
+	border: 1px solid var(--ape-text);
+	border-radius: 4px;
+	background: #fff;
+	color: var(--ape-text);
+	font: inherit;
+	font-size: 20px;
+	line-height: 1.5;
+}
+.ape-input:focus {
+	outline: 2px solid var(--ape-primary);
+	outline-offset: 1px;
+}
+.ape-input::placeholder {
+	color: var(--ape-placeholder);
+}
+.ape-select {
+	appearance: none;
+	-webkit-appearance: none;
+	padding: 0 64px 0 28px;
+	font-size: 24px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14' fill='none' stroke='%23303538' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l10 10L22 2'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 30px center;
+	background-size: 22px 13px;
+	cursor: pointer;
+}
+.ape-select:invalid {
+	color: var(--ape-placeholder);
+}
+.ape-select option {
+	color: var(--ape-text);
+}
+textarea.ape-input {
+	resize: vertical;
+}
+.ape-input--grow {
+	field-sizing: content;
+	max-height: 320px;
+}
+.ape-input--message {
+	min-height: 150px;
+}
+.ape-form__note {
+	margin: 43px 0 0;
+	font-size: 20px;
+}
+.ape-form__submit {
+	margin-top: 30px;
+}
+.ape-form__note + .ape-form__submit {
+	margin-top: 14px;
+}
+.ape-form__submit .wp-block-button__link {
+	min-width: 380px;
+	border: 0;
+	cursor: pointer;
+	font-family: inherit;
+}
+.ape-hp {
+	position: absolute !important;
+	left: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* Avisos */
+.ape-alert {
+	margin: 0 0 32px;
+	padding: 20px 28px;
+	border-left: 4px solid var(--ape-primary, #224e5b);
+	background: #fff;
+	font-size: 20px;
+}
+.ape-alert p,
+.ape-alert ul {
+	margin: 0;
+}
+.ape-alert p + p,
+.ape-alert p + ul {
+	margin-top: 10px;
+}
+.ape-alert--error {
+	border-left-color: #b3261e;
+}
+.ape-alert a {
+	color: var(--wp--preset--color--primary, #224e5b);
+}
+
+/* ---------- Buscador del registro ---------- */
+.ape-search {
+	display: flex;
+	max-width: 1035px;
+	margin: 0;
+	border: 2px solid var(--ape-primary);
+	border-radius: 6px;
+	background: #fff;
+	overflow: hidden;
+}
+.ape-search__input {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	padding: 22px 30px;
+	border: 0;
+	background: transparent;
+	color: var(--ape-text);
+	font: inherit;
+	font-size: 24px;
+}
+.ape-search__input::placeholder {
+	color: var(--ape-placeholder);
+}
+.ape-search__input:focus {
+	outline: none;
+}
+.ape-search:focus-within {
+	box-shadow: 0 0 0 2px var(--ape-base), 0 0 0 4px var(--ape-primary);
+}
+.ape-search__button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 106px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: var(--ape-primary);
+	color: var(--ape-base);
+	cursor: pointer;
+}
+.ape-search__button .ape-icon {
+	width: 36px;
+	height: 36px;
+}
+.ape-registro__count {
+	margin: 28px 0 0;
+	font-size: 20px;
+}
+
+/* Fichas */
+.ape-ficha {
+	max-width: 1035px;
+	margin-top: 36px;
+	border: 1px solid var(--ape-soft);
+	border-radius: 2px;
+	background: #fff;
+	overflow: hidden;
+}
+.ape-ficha + .ape-ficha {
+	margin-top: 24px;
+}
+.ape-registro__count + .ape-ficha {
+	margin-top: 16px;
+}
+.ape-ficha__head {
+	padding: 14px 24px;
+	background: var(--ape-soft);
+	font-size: 22px;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
+	text-align: center;
+	text-transform: uppercase;
+}
+.ape-ficha__body {
+	margin: 0;
+	padding: 18px 44px 24px;
+	font-size: 22px;
+	line-height: 1.5;
+}
+.ape-ficha__row {
+	display: grid;
+	grid-template-columns: 334px 1fr;
+}
+.ape-ficha__row dt,
+.ape-ficha__row dd {
+	margin: 0;
+}
+
+/* Sin resultados */
+.ape-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 24px;
+	max-width: 1035px;
+	min-height: 132px;
+	margin-top: 40px;
+	padding: 24px;
+	background: var(--ape-soft);
+	font-size: 24px;
+	text-align: center;
+}
+.ape-empty p {
+	margin: 0;
+}
+.ape-empty .ape-icon {
+	flex: none;
+	width: 32px;
+	height: 32px;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 781px) {
+	.ape-form__grid {
+		grid-template-columns: 1fr;
+	}
+	.ape-field label {
+		font-size: 20px;
+	}
+	.ape-select {
+		font-size: 20px;
+		padding-left: 20px;
+	}
+	.ape-form__submit .wp-block-button__link {
+		width: 100%;
+		min-width: 0;
+	}
+	.ape-search__input {
+		padding: 16px;
+		font-size: 16px;
+	}
+	.ape-search__button {
+		min-width: 64px;
+	}
+	.ape-search__button .ape-icon {
+		width: 26px;
+		height: 26px;
+	}
+	.ape-ficha__head {
+		font-size: 16px;
+	}
+	.ape-ficha__body {
+		padding: 20px;
+		font-size: 18px;
+	}
+	.ape-ficha__row {
+		grid-template-columns: 1fr;
+		margin-bottom: 10px;
+	}
+	.ape-ficha__row dt {
+		font-size: 15px;
+		opacity: 0.75;
+	}
+	.ape-empty {
+		flex-direction: column;
+		gap: 12px;
+		font-size: 18px;
+	}
+}
