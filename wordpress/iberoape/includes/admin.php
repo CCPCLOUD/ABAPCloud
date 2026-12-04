@@ -271,13 +271,14 @@ add_action( 'manage_ape_solicitud_posts_custom_column', 'iberoape_column_content
 add_action( 'manage_ape_mensaje_posts_custom_column', 'iberoape_column_content', 10, 2 );
 
 /**
- * En el listado del registro, la búsqueda también mira el número y la institución.
+ * En el listado del registro, la búsqueda también mira el número, la institución
+ * y el alcance, sin distinguir tildes ni mayúsculas (incluye borradores).
  */
 function iberoape_admin_search( $query ) {
 	if ( ! is_admin() || ! $query->is_main_query() || 'ape_registro' !== $query->get( 'post_type' ) || '' === (string) $query->get( 's' ) ) {
 		return;
 	}
-	$ids = iberoape_buscar_registros( (string) $query->get( 's' ), 200 );
+	$ids = iberoape_buscar_registros( (string) $query->get( 's' ), 500, array( 'publish', 'draft', 'pending', 'private', 'future' ) );
 	$query->set( 's', '' );
 	$query->set( 'post__in', $ids ? $ids : array( 0 ) );
 }

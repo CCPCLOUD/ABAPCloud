@@ -10,33 +10,59 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Busca proyectos por nombre, institución o número de registro.
+ * Normaliza un texto para comparar: sin tildes, en minúsculas y con los
+ * espacios simplificados («PSICOLOGÍA» = «psicologia»).
+ */
+function iberoape_normalizar( $text ) {
+	$text = remove_accents( wp_strip_all_tags( (string) $text ) );
+	$text = function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : strtolower( $text );
+	return trim( preg_replace( '/\s+/u', ' ', $text ) );
+}
+
+/**
+ * Busca proyectos por nombre, institución, alcance o número de registro.
+ * No distingue mayúsculas ni tildes, y encuentra los proyectos que
+ * contienen todas las palabras buscadas, en cualquier orden.
  *
  * @param string $term  Texto buscado.
- * @param int    $limit Máximo de resultados.
+ * @param int    $limit  Máximo de resultados.
+ * @param mixed  $status Estados de publicación en los que buscar.
  * @return int[] IDs encontrados.
  */
-function iberoape_buscar_registros( $term, $limit = 20 ) {
-	global $wpdb;
-	$term = trim( $term );
+function iberoape_buscar_registros( $term, $limit = 20, $status = 'publish' ) {
+	$term = iberoape_normalizar( $term );
 	if ( mb_strlen( $term ) < 2 ) {
 		return array();
 	}
-	$like = '%' . $wpdb->esc_like( $term ) . '%';
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-	$ids = $wpdb->get_col(
-		$wpdb->prepare(
-			"SELECT DISTINCT p.ID FROM {$wpdb->posts} p
-			LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key IN ('_ape_numero', '_ape_institucion')
-			WHERE p.post_type = 'ape_registro' AND p.post_status = 'publish'
-			AND ( p.post_title LIKE %s OR m.meta_value LIKE %s )
-			ORDER BY p.post_title ASC LIMIT %d",
-			$like,
-			$like,
-			(int) $limit
-		)
-	);
-	return array_map( 'intval', $ids );
+	$words = array_filter( explode( ' ', $term ), 'strlen' );
+	$found = array();
+	foreach ( iberoape_todos_registros( $status ) as $id ) {
+		$haystack = iberoape_normalizar(
+			implode(
+				' ',
+				array(
+					iberoape_nombre_proyecto( $id ),
+					iberoape_meta( $id, 'numero' ),
+					iberoape_meta( $id, 'institucion' ),
+					iberoape_meta( $id, 'alcance' ),
+				)
+			)
+		);
+		$ok = true;
+		foreach ( $words as $word ) {
+			if ( false === strpos( $haystack, $word ) ) {
+				$ok = false;
+				break;
+			}
+		}
+		if ( $ok ) {
+			$found[] = $id;
+			if ( count( $found ) >= $limit ) {
+				break;
+			}
+		}
+	}
+	return $found;
 }
 
 /**
@@ -158,11 +184,11 @@ function iberoape_render_registro( $attrs = array() ) {
  *
  * @return int[]
  */
-function iberoape_todos_registros() {
+function iberoape_todos_registros( $status = 'publish' ) {
 	$ids = get_posts(
 		array(
 			'post_type'      => 'ape_registro',
-			'post_status'    => 'publish',
+			'post_status'    => $status,
 			'posts_per_page' => -1,
 			'fields'         => 'ids',
 			'orderby'        => 'title',
