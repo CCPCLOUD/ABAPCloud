@@ -20,6 +20,9 @@ add_action( 'after_setup_theme', 'cipe_setup' );
 // Web de una sola página (desde la versión 0.6.0).
 require_once get_theme_file_path( 'inc/onepage.php' );
 
+// Cuerpo colegiado: ficha de la Directora General (desde la versión 0.7.0).
+require_once get_theme_file_path( 'inc/cuerpo-colegiado.php' );
+
 function cipe_enqueue_styles() {
 	wp_enqueue_style(
 		'cipe-style',

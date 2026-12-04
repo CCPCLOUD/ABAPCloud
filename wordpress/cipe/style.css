@@ -1,7 +1,7 @@
 /*
 Theme Name: Consejo Iberoamericano
 Description: Tema de bloques para el Consejo Iberoamericano de Arte, Psicología y Educación. Textos e imágenes editables desde el editor visual.
-Version: 0.6.2
+Version: 0.7.0
 Requires at least: 6.6
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -436,4 +436,58 @@ p.has-large-font-size,
 .cipe-text-col p.has-large-font-size,
 p.cipe-text-col.has-large-font-size {
 	line-height: 1.3;
+}
+
+/* ---------- Directora General (v0.7.0) ---------- */
+.cipe-director {
+	max-width: 1068px;
+	margin-left: var(--cipe-content-start) !important;
+	box-sizing: border-box;
+	padding: 40px 44px 44px;
+	border: 2px solid var(--wp--preset--color--soft);
+	background: var(--wp--preset--color--white);
+}
+.cipe-director-head {
+	margin-bottom: 0;
+}
+.cipe-director-photo {
+	margin: 0;
+}
+.cipe-director-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.cipe-director-role {
+	margin: 0;
+	color: var(--wp--preset--color--muted);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+h3.cipe-director-name {
+	margin: 6px 0 0;
+	font-weight: 700;
+}
+.cipe-director-degrees {
+	margin: 20px 0 0;
+	padding-left: 1.2em;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.5;
+}
+.cipe-director-degrees li + li {
+	margin-top: 6px;
+}
+.cipe-director-bio {
+	margin: 32px 0 0;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.6;
+}
+@media (max-width: 781px) {
+	.cipe-director {
+		padding: 24px 20px 28px;
+	}
+	.cipe-director-head > .wp-block-column:first-child {
+		max-width: 220px;
+	}
 }

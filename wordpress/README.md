@@ -76,6 +76,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **0.7.0** – Ficha de la Directora General (foto, cargo, formación y biografía) en la sección Cuerpo colegiado, antes de las tarjetas de miembros. La foto se copia a la Biblioteca de medios para poder cambiarla desde el editor.
 - **0.6.2** – Todos los textos de tamaño «Grande» (entradillas, párrafos de Quiénes somos, pasos…) a 24 px con el mismo interlineado que el texto de la portada.
 - **0.6.1** – Títulos de la portada y de cada sección en mayúsculas y más pequeños (48 px y 40 px); entradillas bajo los títulos a 24 px; corregidas palabras pegadas en móvil al quitar saltos de línea.
 - **0.6.0** (+ plugin IberoAPE 1.3.0) – Web de una sola página: todo el contenido en el Inicio (una sección debajo de otra, con el contenido actual de cada página), menú que lleva a cada sección con desplazamiento suave y marca la sección visible, cabecera fija, cierre del menú del móvil al elegir sección. Las páginas sueltas pasan a borrador y sus direcciones antiguas redirigen a su sección. El buscador del Inicio muestra los resultados en la sección Consultar registro. Antes del cambio se guarda una revisión del Inicio.

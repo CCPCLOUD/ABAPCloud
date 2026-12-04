@@ -18,6 +18,8 @@
 	<p class="cipe-lead has-x-large-font-size" style="margin-top:22px">La evaluación reúne conocimientos de las artes, la psicología y la educación, <br>con atención al contexto y al valor social de cada propuesta.</p>
 	<!-- /wp:paragraph -->
 
+	<?php echo cipe_director_markup( get_theme_file_uri( 'assets/images/ariadna-arias.jpg' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+
 	<!-- wp:columns {"className":"cipe-members","style":{"spacing":{"margin":{"top":"64px"},"blockGap":{"left":"36px","top":"36px"}}}} -->
 	<div class="wp-block-columns cipe-members" style="margin-top:64px">
 		<!-- wp:column -->
