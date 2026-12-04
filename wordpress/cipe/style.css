@@ -1,7 +1,7 @@
 /*
 Theme Name: Consejo Iberoamericano
 Description: Tema de bloques para el Consejo Iberoamericano de Arte, Psicología y Educación. Textos e imágenes editables desde el editor visual.
-Version: 0.6.1
+Version: 0.6.2
 Requires at least: 6.6
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -423,9 +423,17 @@ h2.cipe-section-title {
 }
 .cipe-hero-lead,
 .cipe-lead {
-	font-size: clamp(19px, 2vw, 24px) !important;
+	font-size: var(--wp--preset--font-size--large) !important;
 	line-height: 1.3;
 }
 .cipe-hero-lead {
 	max-width: 720px;
+}
+
+/* ---------- Mismo tamaño para todos los textos de entrada (v0.6.2) ---------- */
+/* Tamaño «Grande» (24 px) e interlineado 1,3, como el texto de la portada. */
+p.has-large-font-size,
+.cipe-text-col p.has-large-font-size,
+p.cipe-text-col.has-large-font-size {
+	line-height: 1.3;
 }

@@ -133,10 +133,10 @@
 				{
 					"slug": "large",
 					"name": "Grande",
-					"size": "25px",
+					"size": "24px",
 					"fluid": {
-						"min": "20px",
-						"max": "25px"
+						"min": "19px",
+						"max": "24px"
 					}
 				},
 				{
