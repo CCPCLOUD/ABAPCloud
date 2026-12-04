@@ -44,8 +44,9 @@ En Local los correos se ven en **Tools → Mailpit**; en AWS hará falta configu
 
 ## Editar la página de Inicio
 
-**Apariencia → Editor → Plantillas → Página de inicio** (puede aparecer como *Portada*) (o pulsa *Editar sitio* en la barra superior estando en la portada).
-Haz clic en cualquier texto para cambiarlo y pulsa **Guardar**.
+**Páginas → Inicio → Editar**. Desde la versión 0.6.0 toda la web está en esta página: portada, pasos, buscador y las
+secciones Quiénes somos, Cuerpo colegiado, Solicitar aval, Consultar registro y Contacto. Haz clic en cualquier texto
+para cambiarlo y pulsa **Guardar**. La cabecera, el menú y el pie se editan en **Apariencia → Editor**.
 
 - **Logotipo**: incluido en el tema (`assets/images/logo.svg`), redibujado a partir del original.
 - **Menú**: Apariencia → Editor → Navegación. Desde la versión 0.6.0 los enlaces llevan a las secciones del Inicio: `/#quienes-somos`, `/#cuerpo-colegiado`, `/#solicitar-aval`, `/#consultar-registro` y `/#contacto`. Cada sección es un bloque **Grupo** con ese nombre en *Avanzado → Ancla HTML*; si añades una sección nueva, ponle un ancla y crea en el menú un enlace `/#tu-ancla`.
