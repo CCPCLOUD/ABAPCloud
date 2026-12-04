@@ -25,7 +25,7 @@ Para actualizar más adelante repite los pasos: WordPress ofrecerá **Reemplazar
 - **Registro de proyectos / Añadir proyecto**: alta de cada proyecto avalado (nombre, número de registro, institución, alcance, fechas y estado). Aparece en el buscador de *Consultar registro* y en el del Inicio. Si la vigencia terminó, la web muestra «Vencido» automáticamente. Debajo del buscador hay un botón **Ver todos los registros** que muestra la tabla completa (ordenada por número de registro); el nombre de cada proyecto abre su ficha. El botón se puede ocultar o cambiar de texto en el panel lateral del bloque *Buscador del registro*.
 - **Solicitudes de aval**: lo que llega desde *Solicitar aval*. Cada una tiene un **Estado** (Nueva, Documentación, Evaluación, Dictamen…) y **Notas internas**.
 - **Mensajes de contacto**: lo que llega desde *Contacto*.
-- **Ajustes** (solo Administrador): correo que recibe los avisos y opciones de los desplegables (tipos de proyecto y motivos de consulta).
+- **Ajustes** (solo Administrador): correo que recibe los avisos, asunto de esos correos y nombre del remitente, y opciones de los desplegables (tipos de proyecto y motivos de consulta).
 
 **Quién puede gestionarlo** (desde la versión 1.1.0 del plugin): solo el **Administrador** y los usuarios con el rol
 **Gestor del registro**. Este rol ve únicamente el menú IberoAPE (registro, solicitudes y mensajes); no puede tocar
@@ -76,6 +76,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **Plugin IberoAPE 1.5.0** – En IberoAPE → Ajustes se pueden cambiar el asunto de los avisos por correo (con {nombre}, {correo}, {motivo}, {institucion}, {tipo}) y el nombre del remitente.
 - **Plugin IberoAPE 1.4.2** – El buscador no distingue tildes ni mayúsculas («PSICOLOGÍA» encuentra «Psicologia»), busca también en el alcance y admite varias palabras en cualquier orden.
 - **Plugin IberoAPE 1.4.1** – Si un proyecto se guarda sin nombre, la web usa la primera línea del «Alcance del aval» (o «—») y el panel muestra un aviso para completarlo.
 - **Plugin IberoAPE 1.4.0** – Botón «Ver todos los registros» debajo del buscador: muestra todos los proyectos publicados en una tabla (en móvil, una tarjeta por proyecto) y «Ocultar el listado» para cerrarla.

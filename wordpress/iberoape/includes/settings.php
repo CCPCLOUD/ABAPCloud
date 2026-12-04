@@ -17,6 +17,9 @@ function iberoape_default_settings() {
 		'email'   => get_option( 'admin_email' ),
 		'tipos'   => "Educación y formación\nProcesos terapéuticos\nCultura y medioambiente\nDesarrollo social y humano\nPaz, diversidad y equidad\nOtro",
 		'motivos' => "Solicitud de evaluación\nConsulta de un proyecto registrado\nOtro",
+		'asunto_contacto'  => '[IberoAPE] Nuevo mensaje de contacto: {nombre}',
+		'asunto_solicitud' => '[IberoAPE] Nueva solicitud de aval: {nombre}',
+		'remitente'        => 'IberoAPE',
 		'privacidad_info' => 'Responsable: Consejo Iberoamericano de Arte, Psicología y Educación. Finalidad: gestionar tu solicitud o consulta. Legitimación: tu consentimiento y, en las solicitudes de aval, el proceso de evaluación que solicitas. Destinatarios: no se ceden datos a terceros, salvo obligación legal; los miembros del Consejo en otros países pueden acceder a ellos con las garantías del RGPD. Derechos: acceso, rectificación, supresión y demás derechos que se explican en el aviso de privacidad.',
 	);
 }
@@ -72,6 +75,9 @@ function iberoape_sanitize_settings( $input ) {
 		'email'   => $emails ? implode( ', ', $emails ) : get_option( 'admin_email' ),
 		'tipos'   => sanitize_textarea_field( isset( $input['tipos'] ) ? $input['tipos'] : '' ),
 		'motivos' => sanitize_textarea_field( isset( $input['motivos'] ) ? $input['motivos'] : '' ),
+		'asunto_contacto'  => sanitize_text_field( isset( $input['asunto_contacto'] ) ? $input['asunto_contacto'] : '' ),
+		'asunto_solicitud' => sanitize_text_field( isset( $input['asunto_solicitud'] ) ? $input['asunto_solicitud'] : '' ),
+		'remitente'        => sanitize_text_field( isset( $input['remitente'] ) ? $input['remitente'] : '' ),
 		'privacidad_info' => sanitize_textarea_field( isset( $input['privacidad_info'] ) ? $input['privacidad_info'] : '' ),
 	);
 }

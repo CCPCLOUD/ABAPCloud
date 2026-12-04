@@ -42,6 +42,27 @@ function iberoape_render_settings_page() {
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><label for="ape-remitente">Nombre del remitente</label></th>
+					<td>
+						<input type="text" id="ape-remitente" class="regular-text" name="iberoape_settings[remitente]" value="<?php echo esc_attr( iberoape_get_setting( 'remitente' ) ); ?>">
+						<p class="description">Nombre que aparece como «De» en los avisos. Vacío: «WordPress».</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ape-asunto-contacto">Asunto: mensaje de contacto</label></th>
+					<td>
+						<input type="text" id="ape-asunto-contacto" class="large-text" name="iberoape_settings[asunto_contacto]" value="<?php echo esc_attr( iberoape_get_setting( 'asunto_contacto' ) ); ?>">
+						<p class="description">Puedes usar <code>{nombre}</code>, <code>{correo}</code> y <code>{motivo}</code>: se sustituyen por lo que escribió la persona.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ape-asunto-solicitud">Asunto: solicitud de aval</label></th>
+					<td>
+						<input type="text" id="ape-asunto-solicitud" class="large-text" name="iberoape_settings[asunto_solicitud]" value="<?php echo esc_attr( iberoape_get_setting( 'asunto_solicitud' ) ); ?>">
+						<p class="description">Puedes usar <code>{nombre}</code>, <code>{correo}</code>, <code>{institucion}</code> y <code>{tipo}</code>.</p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><label for="ape-tipos">Tipos de proyecto</label></th>
 					<td>
 						<textarea id="ape-tipos" class="large-text" rows="7" name="iberoape_settings[tipos]"><?php echo esc_textarea( iberoape_get_setting( 'tipos' ) ); ?></textarea>

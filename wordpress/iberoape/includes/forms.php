@@ -268,9 +268,17 @@ function iberoape_send_notification( $form, $values, $post_id ) {
 	if ( ! $to ) {
 		return;
 	}
-	$subject = 'solicitud' === $form
-		? sprintf( '[%s] Nueva solicitud de aval: %s', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $values['nombre'] )
-		: sprintf( '[%s] Nuevo mensaje de contacto: %s', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $values['nombre'] );
+	$subject = iberoape_get_setting( 'solicitud' === $form ? 'asunto_solicitud' : 'asunto_contacto' );
+	if ( '' === trim( $subject ) ) {
+		$defaults = iberoape_default_settings();
+		$subject  = $defaults[ 'solicitud' === $form ? 'asunto_solicitud' : 'asunto_contacto' ];
+	}
+	$replace = array();
+	foreach ( array( 'nombre', 'correo', 'motivo', 'institucion', 'tipo' ) as $key ) {
+		$replace[ '{' . $key . '}' ] = isset( $values[ $key ] ) ? $values[ $key ] : '';
+	}
+	$subject = strtr( $subject, $replace );
+	$subject = trim( preg_replace( '/\s+/', ' ', str_replace( array( "\r", "\n" ), ' ', $subject ) ) );
 
 	$lines = array();
 	foreach ( iberoape_form_fields( $form ) as $name => $field ) {
@@ -284,5 +292,13 @@ function iberoape_send_notification( $form, $values, $post_id ) {
 	if ( is_email( $values['correo'] ) ) {
 		$headers[] = 'Reply-To: ' . str_replace( array( "\r", "\n", '<', '>' ), '', $values['nombre'] ) . ' <' . $values['correo'] . '>';
 	}
+	$from_name = iberoape_get_setting( 'remitente' );
+	$set_from  = function () use ( $from_name ) {
+		return $from_name;
+	};
+	if ( '' !== trim( $from_name ) ) {
+		add_filter( 'wp_mail_from_name', $set_from );
+	}
 	wp_mail( $to, $subject, implode( "\n", $lines ), $headers );
+	remove_filter( 'wp_mail_from_name', $set_from );
 }
