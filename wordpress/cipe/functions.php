@@ -17,6 +17,9 @@ function cipe_setup() {
 }
 add_action( 'after_setup_theme', 'cipe_setup' );
 
+// Web de una sola página (desde la versión 0.6.0).
+require_once get_theme_file_path( 'inc/onepage.php' );
+
 function cipe_enqueue_styles() {
 	wp_enqueue_style(
 		'cipe-style',
@@ -65,8 +68,8 @@ add_action( 'init', 'cipe_register_pattern_category' );
  */
 function cipe_mark_current_nav_link( $block_content, $block ) {
 	$url = isset( $block['attrs']['url'] ) ? $block['attrs']['url'] : '';
-	if ( '' === $url ) {
-		return $block_content;
+	if ( '' === $url || false !== strpos( $url, '#' ) ) {
+		return $block_content; // Los enlaces a secciones (#) los marca assets/js/onepage.js al desplazarse.
 	}
 	$link_path    = untrailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) );
 	$request_path = untrailingslashit( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ) );
@@ -115,14 +118,7 @@ function cipe_setup_home_page() {
 	if ( $page ) {
 		$page_id = $page->ID;
 	} else {
-		$registry = WP_Block_Patterns_Registry::get_instance();
-		$content  = '';
-		foreach ( array( 'cipe/home-hero', 'cipe/home-steps', 'cipe/home-search' ) as $slug ) {
-			$pattern = $registry->get_registered( $slug );
-			if ( $pattern ) {
-				$content .= trim( $pattern['content'] ) . "\n\n";
-			}
-		}
+		$content = cipe_fix_internal_links( cipe_home_content() ) . cipe_onepage_sections_content( false );
 
 		$page_id = wp_insert_post(
 			array(
@@ -130,7 +126,7 @@ function cipe_setup_home_page() {
 				'post_name'     => 'inicio',
 				'post_type'     => 'page',
 				'post_status'   => 'publish',
-				'post_content'  => $content,
+				'post_content'  => wp_slash( $content ),
 				'page_template' => 'page-no-title',
 			),
 			true
@@ -234,7 +230,7 @@ function cipe_setup_menu_pages() {
 		set_transient( 'cipe_pages_setup_notice', $done, DAY_IN_SECONDS );
 	}
 }
-add_action( 'admin_init', 'cipe_setup_menu_pages' );
+// Desde la versión 0.6.0 ya no se crean páginas sueltas: todo va en el Inicio.
 
 /**
  * Avisos del panel: páginas rellenadas y plugin IberoAPE necesario.

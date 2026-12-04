@@ -5,6 +5,7 @@
  * Categories: cipe
  * Block Types: core/post-content
  * Post Types: page
+ * Inserter: no
  * Description: Pasos del proceso y formulario de solicitud de evaluación (requiere el plugin IberoAPE).
  */
 ?>

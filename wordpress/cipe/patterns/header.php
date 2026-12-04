@@ -23,11 +23,11 @@
 		<!-- /wp:group -->
 		<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"right"}} -->
 			<!-- wp:navigation-link {"label":"Inicio","url":"/","kind":"custom"} /-->
-			<!-- wp:navigation-link {"label":"Quiénes somos","url":"/quienes-somos/","kind":"custom"} /-->
-			<!-- wp:navigation-link {"label":"Cuerpo colegiado","url":"/cuerpo-colegiado/","kind":"custom"} /-->
-			<!-- wp:navigation-link {"label":"Solicitar aval","url":"/solicitar-aval/","kind":"custom"} /-->
-			<!-- wp:navigation-link {"label":"Consultar registro","url":"/consultar-registro/","kind":"custom"} /-->
-			<!-- wp:navigation-link {"label":"Contacto","url":"/contacto/","kind":"custom"} /-->
+			<!-- wp:navigation-link {"label":"Quiénes somos","url":"/#quienes-somos","kind":"custom"} /-->
+			<!-- wp:navigation-link {"label":"Cuerpo colegiado","url":"/#cuerpo-colegiado","kind":"custom"} /-->
+			<!-- wp:navigation-link {"label":"Solicitar aval","url":"/#solicitar-aval","kind":"custom"} /-->
+			<!-- wp:navigation-link {"label":"Consultar registro","url":"/#consultar-registro","kind":"custom"} /-->
+			<!-- wp:navigation-link {"label":"Contacto","url":"/#contacto","kind":"custom"} /-->
 		<!-- /wp:navigation -->
 	</div>
 	<!-- /wp:group -->

@@ -5,6 +5,7 @@
  * Categories: cipe
  * Block Types: core/post-content
  * Post Types: page
+ * Inserter: no
  * Description: Presentación del Consejo, ámbitos de los proyectos y presencia internacional.
  */
 ?>

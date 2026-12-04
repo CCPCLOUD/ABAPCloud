@@ -5,6 +5,7 @@
  * Categories: cipe
  * Block Types: core/post-content
  * Post Types: page
+ * Inserter: no
  * Description: Buscador del registro de proyectos avalados (requiere el plugin IberoAPE).
  */
 ?>

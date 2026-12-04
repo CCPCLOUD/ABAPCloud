@@ -1,7 +1,7 @@
 /*
 Theme Name: Consejo Iberoamericano
 Description: Tema de bloques para el Consejo Iberoamericano de Arte, Psicología y Educación. Textos e imágenes editables desde el editor visual.
-Version: 0.5.1
+Version: 0.6.0
 Requires at least: 6.6
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -311,7 +311,8 @@ Text Domain: cipe
 	margin-top: 5px;
 }
 /* Títulos de una línea larga (Solicitar aval) */
-h1.has-title-medium-font-size {
+h1.has-title-medium-font-size,
+h2.cipe-section-title.has-title-medium-font-size {
 	letter-spacing: -0.01em;
 }
 @media (max-width: 781px) {
@@ -341,7 +342,8 @@ h1.has-title-medium-font-size {
 @media (max-width: 781px) {
 	.cipe-lead br,
 	.cipe-text-col br,
-	.wp-block-post-content h1 br {
+	.wp-block-post-content h1 br,
+	.cipe-section-title br {
 		display: none;
 	}
 }
@@ -359,4 +361,47 @@ h1.has-title-medium-font-size {
 }
 .cipe-legal li + li {
 	margin-top: 6px;
+}
+
+/* ---------- Web de una sola página (v0.6.0) ---------- */
+html {
+	scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+/* Cabecera fija arriba al bajar por la página */
+.wp-site-blocks > header.wp-block-template-part {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: var(--wp--preset--color--base);
+	transition: box-shadow 0.2s ease;
+}
+.wp-site-blocks > header.wp-block-template-part.is-scrolled {
+	box-shadow: 0 1px 0 rgba(48, 53, 56, 0.12), 0 6px 18px rgba(48, 53, 56, 0.06);
+}
+.admin-bar .wp-site-blocks > header.wp-block-template-part {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+@media (max-width: 600px) {
+	.admin-bar .wp-site-blocks > header.wp-block-template-part {
+		top: 0;
+	}
+}
+/* Al saltar a una sección, que no quede tapada por la cabecera
+   (la barra de administración ya la tiene en cuenta WordPress). */
+[id] {
+	scroll-margin-top: calc(var(--cipe-header-h, 118px) + 12px);
+}
+/* Las secciones tienen 72 px de aire arriba: el título queda a ~40 px de la cabecera */
+.cipe-section[id] {
+	scroll-margin-top: calc(var(--cipe-header-h, 118px) - 32px);
+}
+/* Títulos de sección: mismo aspecto que los títulos de página */
+h2.cipe-section-title {
+	line-height: 1.05;
+	letter-spacing: 0;
 }

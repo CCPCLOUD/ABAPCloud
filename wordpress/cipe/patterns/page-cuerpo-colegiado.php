@@ -5,6 +5,7 @@
  * Categories: cipe
  * Block Types: core/post-content
  * Post Types: page
+ * Inserter: no
  * Description: Presentación del cuerpo colegiado y fichas de sus integrantes.
  */
 ?>

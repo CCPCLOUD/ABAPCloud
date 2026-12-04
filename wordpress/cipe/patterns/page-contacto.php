@@ -5,6 +5,7 @@
  * Categories: cipe
  * Block Types: core/post-content
  * Post Types: page
+ * Inserter: no
  * Description: Formulario de contacto y correo institucional (requiere el plugin IberoAPE).
  */
 ?>

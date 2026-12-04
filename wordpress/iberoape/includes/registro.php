@@ -139,8 +139,16 @@ function iberoape_render_registro( $attrs = array() ) {
  * URL de la página de consulta del registro.
  */
 function iberoape_registro_url() {
+	// Web de una sola página: el registro está en el Inicio.
+	$front_id = (int) get_option( 'page_on_front' );
+	if ( 'page' === get_option( 'show_on_front' ) && $front_id && has_block( 'iberoape/registro', $front_id ) ) {
+		return home_url( '/' );
+	}
 	$page = get_page_by_path( 'consultar-registro' );
-	return $page ? get_permalink( $page ) : home_url( '/consultar-registro/' );
+	if ( $page && 'publish' === $page->post_status ) {
+		return get_permalink( $page );
+	}
+	return home_url( '/' );
 }
 
 /**

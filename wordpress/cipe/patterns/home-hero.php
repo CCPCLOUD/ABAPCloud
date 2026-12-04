@@ -21,10 +21,10 @@
 	<!-- wp:buttons {"className":"cipe-hero-buttons","style":{"spacing":{"margin":{"top":"40px"},"blockGap":"42px"}}} -->
 	<div class="wp-block-buttons cipe-hero-buttons" style="margin-top:40px">
 		<!-- wp:button {"className":"is-style-arrow"} -->
-		<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="/solicitar-aval/">Solicitar aval</a></div>
+		<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="/#solicitar-aval">Solicitar aval</a></div>
 		<!-- /wp:button -->
 		<!-- wp:button {"className":"is-style-arrow-outline"} -->
-		<div class="wp-block-button is-style-arrow-outline"><a class="wp-block-button__link wp-element-button" href="/consultar-registro/">Consultar registro</a></div>
+		<div class="wp-block-button is-style-arrow-outline"><a class="wp-block-button__link wp-element-button" href="/#consultar-registro">Consultar registro</a></div>
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->

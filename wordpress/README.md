@@ -48,7 +48,7 @@ En Local los correos se ven en **Tools → Mailpit**; en AWS hará falta configu
 Haz clic en cualquier texto para cambiarlo y pulsa **Guardar**.
 
 - **Logotipo**: incluido en el tema (`assets/images/logo.svg`), redibujado a partir del original.
-- **Menú**: Apariencia → Editor → Navegación. Los enlaces apuntan a `/quienes-somos/`, `/cuerpo-colegiado/`, `/solicitar-aval/`, `/consultar-registro/` y `/contacto/`. Crea esas páginas con esos nombres (o cambia los enlaces).
+- **Menú**: Apariencia → Editor → Navegación. Desde la versión 0.6.0 los enlaces llevan a las secciones del Inicio: `/#quienes-somos`, `/#cuerpo-colegiado`, `/#solicitar-aval`, `/#consultar-registro` y `/#contacto`. Cada sección es un bloque **Grupo** con ese nombre en *Avanzado → Ancla HTML*; si añades una sección nueva, ponle un ancla y crea en el menú un enlace `/#tu-ancla`.
 - **Botones**: en el panel derecho → *Estilos* puedes elegir **Con flecha** o **Contorno con flecha**.
 - **Colores y tipografía**: Apariencia → Editor → Estilos. La paleta del diseño ya está cargada (Crema, Verde petróleo, Salvia, Ocre, Texto).
 - **Patrones**: en el insertador (+) → Patrones → *Consejo Iberoamericano* están las secciones de Inicio para reutilizarlas en otras páginas.
@@ -75,6 +75,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **0.6.0** (+ plugin IberoAPE 1.3.0) – Web de una sola página: todo el contenido en el Inicio (una sección debajo de otra, con el contenido actual de cada página), menú que lleva a cada sección con desplazamiento suave y marca la sección visible, cabecera fija, cierre del menú del móvil al elegir sección. Las páginas sueltas pasan a borrador y sus direcciones antiguas redirigen a su sección. El buscador del Inicio muestra los resultados en la sección Consultar registro. Antes del cambio se guarda una revisión del Inicio.
 - **0.5.1** (+ plugin IberoAPE 1.2.1) – Aviso de privacidad pensado para personas de cualquier país: apartado «Personas de cualquier país», transferencias internacionales a miembros del Consejo fuera de la UE (decisiones de adecuación y cláusulas contractuales tipo), derechos ARCO, plazo de respuesta, autoridad del propio país y edad mínima de 18 años. El texto se actualiza solo si el borrador no se había editado.
 - **0.5.0** (+ plugin IberoAPE 1.2.0) – Página «Aviso de privacidad» (borrador para España), enlace en el pie de página, casilla de aceptación obligatoria en los formularios con fecha guardada e información básica de privacidad editable.
 - **Plugin IberoAPE 1.1.0** – Nuevo rol «Gestor del registro»; el registro, las solicitudes y los mensajes solo los gestionan ese rol y el Administrador.
