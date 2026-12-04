@@ -76,6 +76,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **Plugin IberoAPE 1.4.1** – Si un proyecto se guarda sin nombre, la web usa la primera línea del «Alcance del aval» (o «—») y el panel muestra un aviso para completarlo.
 - **Plugin IberoAPE 1.4.0** – Botón «Ver todos los registros» debajo del buscador: muestra todos los proyectos publicados en una tabla (en móvil, una tarjeta por proyecto) y «Ocultar el listado» para cerrarla.
 - **0.7.2** – Un punto menos: todos los títulos de bloque (portada incluida) a 36 px y todos los textos «Grande» a 22 px. Los botones se quedan en 24 px.
 - **0.7.1** – Apartado «Embajadoras» en Cuerpo colegiado: cinco tarjetas con foto, país, nombre, formación y trayectoria desplegable («Ver trayectoria»). Sustituye a las tres tarjetas de ejemplo si no se habían editado. Fotos copiadas a la Biblioteca de medios.

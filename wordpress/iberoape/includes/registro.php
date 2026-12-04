@@ -57,7 +57,7 @@ function iberoape_ficha_rows( $post_id = 0 ) {
 	$ini = iberoape_fecha( iberoape_meta( $post_id, 'vigencia_inicio' ) );
 	$fin = iberoape_fecha( iberoape_meta( $post_id, 'vigencia_fin' ) );
 	return array(
-		'Nombre del proyecto'     => get_the_title( $post_id ),
+		'Nombre del proyecto'     => iberoape_nombre_proyecto( $post_id ),
 		'Institución responsable' => iberoape_meta( $post_id, 'institucion' ),
 		'Número de registro'      => iberoape_meta( $post_id, 'numero' ),
 		'Alcance del aval'        => iberoape_meta( $post_id, 'alcance' ),
@@ -65,6 +65,19 @@ function iberoape_ficha_rows( $post_id = 0 ) {
 		'Vigencia'                => trim( $ini . ' – ' . $fin, ' –' ),
 		'Estado'                  => iberoape_estado_publico( $post_id ),
 	);
+}
+
+/**
+ * Nombre del proyecto para la web. Si se guardó sin nombre en la caja del
+ * título, se usa la primera línea del «Alcance del aval».
+ */
+function iberoape_nombre_proyecto( $post_id ) {
+	$nombre = trim( wp_strip_all_tags( get_the_title( $post_id ) ) );
+	if ( '' === $nombre ) {
+		$lineas = preg_split( '/\r\n|\r|\n/', iberoape_meta( $post_id, 'alcance' ) );
+		$nombre = trim( (string) $lineas[0] );
+	}
+	return $nombre;
 }
 
 /**
@@ -205,8 +218,8 @@ function iberoape_render_todos( $attrs ) {
 		$html .= '</tr></thead><tbody>';
 		foreach ( $ids as $id ) {
 			$numero = iberoape_meta( $id, 'numero' );
-			$titulo = esc_html( get_the_title( $id ) );
-			if ( '' !== $numero ) {
+			$titulo = esc_html( iberoape_nombre_proyecto( $id ) );
+			if ( '' !== $numero && '' !== $titulo ) {
 				// El nombre abre la ficha completa de ese proyecto.
 				$titulo = '<a href="' . esc_url( add_query_arg( 'registro', rawurlencode( $numero ), $base ) ) . '#ape-registro">' . $titulo . '</a>';
 			}

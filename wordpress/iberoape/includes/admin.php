@@ -192,6 +192,22 @@ function iberoape_save_post( $post_id, $post ) {
 add_action( 'save_post', 'iberoape_save_post', 10, 2 );
 
 /**
+ * Aviso al editar un proyecto del registro que no tiene nombre.
+ */
+function iberoape_aviso_sin_nombre() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'ape_registro' !== $screen->post_type || 'post' !== $screen->base ) {
+		return;
+	}
+	$post = get_post();
+	if ( ! $post || 'auto-draft' === $post->post_status || '' !== trim( $post->post_title ) ) {
+		return;
+	}
+	echo '<div class="notice notice-warning"><p><strong>Este proyecto no tiene nombre.</strong> Escríbelo en la caja grande de arriba («Nombre del proyecto») y pulsa «Actualizar»: es el dato que aparece en la columna «Proyecto o programa» y en la ficha de la web.</p></div>';
+}
+add_action( 'admin_notices', 'iberoape_aviso_sin_nombre' );
+
+/**
  * Columnas de los listados.
  */
 function iberoape_columns( $columns ) {
