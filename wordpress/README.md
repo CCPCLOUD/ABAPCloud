@@ -76,6 +76,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **0.7.2** – Un punto menos: todos los títulos de bloque (portada incluida) a 36 px y todos los textos «Grande» a 22 px. Los botones se quedan en 24 px.
 - **0.7.1** – Apartado «Embajadoras» en Cuerpo colegiado: cinco tarjetas con foto, país, nombre, formación y trayectoria desplegable («Ver trayectoria»). Sustituye a las tres tarjetas de ejemplo si no se habían editado. Fotos copiadas a la Biblioteca de medios.
 - **0.7.0** – Ficha de la Directora General (foto, cargo, formación y biografía) en la sección Cuerpo colegiado, antes de las tarjetas de miembros. La foto se copia a la Biblioteca de medios para poder cambiarla desde el editor.
 - **0.6.2** – Todos los textos de tamaño «Grande» (entradillas, párrafos de Quiénes somos, pasos…) a 24 px con el mismo interlineado que el texto de la portada.
