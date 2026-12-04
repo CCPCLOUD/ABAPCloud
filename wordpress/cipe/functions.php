@@ -424,3 +424,53 @@ function cipe_privacy_notice() {
 	);
 }
 add_action( 'admin_notices', 'cipe_privacy_notice' );
+
+/**
+ * Aviso de privacidad para personas de cualquier país (versión 0.5.1).
+ *
+ * Sustituye el texto del aviso por el nuevo solo si la página sigue
+ * exactamente como la creó la versión 0.5.0; si ya la editaste, no se toca.
+ */
+function cipe_upgrade_privacy_051() {
+	if ( get_option( 'cipe_privacy_upgrade_051' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	update_option( 'cipe_privacy_upgrade_051', 1 );
+
+	$page_id = (int) get_option( 'wp_page_for_privacy_policy' );
+	$page    = $page_id ? get_post( $page_id ) : null;
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'cipe/page-aviso-privacidad' );
+	if ( ! $page || ! $pattern ) {
+		return;
+	}
+	$original_050 = '136ae73bd4522973679975a0de18ded8';
+	if ( md5( preg_replace( '/\s+/', '', $page->post_content ) ) !== $original_050 ) {
+		return;
+	}
+	wp_update_post(
+		array(
+			'ID'           => $page->ID,
+			'post_content' => trim( $pattern['content'] ),
+		)
+	);
+	set_transient( 'cipe_privacy_upgrade_notice', $page->ID, DAY_IN_SECONDS );
+}
+add_action( 'admin_init', 'cipe_upgrade_privacy_051' );
+
+/**
+ * Aviso del panel cuando se actualiza el texto del aviso de privacidad.
+ */
+function cipe_privacy_upgrade_notice() {
+	$page_id = get_transient( 'cipe_privacy_upgrade_notice' );
+	if ( ! $page_id || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	delete_transient( 'cipe_privacy_upgrade_notice' );
+	printf(
+		'<div class="notice notice-success is-dismissible"><p>%s <a href="%s">%s</a></p></div>',
+		esc_html__( 'El «Aviso de privacidad» se actualizó con la versión para personas de cualquier país (transferencias internacionales, derechos ARCO y edad mínima).', 'cipe' ),
+		esc_url( get_edit_post_link( $page_id ) ),
+		esc_html__( 'Revisarlo', 'cipe' )
+	);
+}
+add_action( 'admin_notices', 'cipe_privacy_upgrade_notice' );

@@ -75,6 +75,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **0.5.1** (+ plugin IberoAPE 1.2.1) – Aviso de privacidad pensado para personas de cualquier país: apartado «Personas de cualquier país», transferencias internacionales a miembros del Consejo fuera de la UE (decisiones de adecuación y cláusulas contractuales tipo), derechos ARCO, plazo de respuesta, autoridad del propio país y edad mínima de 18 años. El texto se actualiza solo si el borrador no se había editado.
 - **0.5.0** (+ plugin IberoAPE 1.2.0) – Página «Aviso de privacidad» (borrador para España), enlace en el pie de página, casilla de aceptación obligatoria en los formularios con fecha guardada e información básica de privacidad editable.
 - **Plugin IberoAPE 1.1.0** – Nuevo rol «Gestor del registro»; el registro, las solicitudes y los mensajes solo los gestionan ese rol y el Administrador.
 - **0.4.0** (+ plugin IberoAPE 1.0.0) – Páginas Quiénes somos, Cuerpo colegiado, Solicitar aval, Consultar registro y Contacto según Figma; formularios y registro funcionales; ancho de contenido 1126 px; ajustes finos de espacios del Inicio (solo si no se había editado).

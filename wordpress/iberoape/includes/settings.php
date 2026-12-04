@@ -17,7 +17,7 @@ function iberoape_default_settings() {
 		'email'   => get_option( 'admin_email' ),
 		'tipos'   => "Educación y formación\nProcesos terapéuticos\nCultura y medioambiente\nDesarrollo social y humano\nPaz, diversidad y equidad\nOtro",
 		'motivos' => "Solicitud de evaluación\nConsulta de un proyecto registrado\nOtro",
-		'privacidad_info' => 'Responsable: Consejo Iberoamericano de Arte, Psicología y Educación. Finalidad: gestionar tu solicitud o consulta. Legitimación: tu consentimiento y, en las solicitudes de aval, el proceso de evaluación que solicitas. Destinatarios: no se ceden datos a terceros, salvo obligación legal. Derechos: acceso, rectificación, supresión y demás derechos que se explican en el aviso de privacidad.',
+		'privacidad_info' => 'Responsable: Consejo Iberoamericano de Arte, Psicología y Educación. Finalidad: gestionar tu solicitud o consulta. Legitimación: tu consentimiento y, en las solicitudes de aval, el proceso de evaluación que solicitas. Destinatarios: no se ceden datos a terceros, salvo obligación legal; los miembros del Consejo en otros países pueden acceder a ellos con las garantías del RGPD. Derechos: acceso, rectificación, supresión y demás derechos que se explican en el aviso de privacidad.',
 	);
 }
 

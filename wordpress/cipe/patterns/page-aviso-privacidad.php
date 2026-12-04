@@ -5,7 +5,7 @@
  * Categories: cipe
  * Block Types: core/post-content
  * Post Types: page
- * Description: Borrador de aviso de privacidad según el RGPD y la LOPDGDD. Completar los datos entre corchetes y revisar con asesoría legal.
+ * Description: Borrador de aviso de privacidad según el RGPD y la LOPDGDD, válido para personas de cualquier país. Completar los datos entre corchetes y revisar con asesoría legal.
  */
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"8px","bottom":"80px"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
@@ -15,7 +15,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"cipe-text-col","style":{"spacing":{"margin":{"top":"20px"}}},"fontSize":"medium-large"} -->
-	<p class="cipe-text-col has-medium-large-font-size" style="margin-top:20px">En este aviso explicamos qué datos personales recogemos en esta web, para qué los usamos y cómo puedes ejercer tus derechos, conforme al Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y a la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+	<p class="cipe-text-col has-medium-large-font-size" style="margin-top:20px">En este aviso explicamos qué datos personales recogemos en esta web, para qué los usamos y cómo puedes ejercer tus derechos, vivas donde vivas, conforme al Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y a la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:group {"className":"cipe-text-col cipe-legal","style":{"spacing":{"margin":{"top":"40px"},"blockGap":"16px"}},"layout":{"type":"default"}} -->
@@ -42,7 +42,17 @@
 		<!-- /wp:list -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">2. Qué datos tratamos</h2>
+		<h2 class="wp-block-heading has-large-font-size">2. Personas de cualquier país</h2>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph -->
+		<p>El Consejo está establecido en España. Por eso, todos los datos que recibimos se tratan conforme al RGPD, una de las normas de protección de datos más exigentes del mundo, sin importar desde qué país nos escribas.</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:paragraph -->
+		<p>Este aviso se aplica por igual a todas las personas que usan esta web, en España, en Iberoamérica o en cualquier otro lugar, y todas tienen los mismos derechos. Si la ley de tu país te reconoce derechos adicionales, también los respetaremos.</p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:heading {"fontSize":"large"} -->
+		<h2 class="wp-block-heading has-large-font-size">3. Qué datos tratamos</h2>
 		<!-- /wp:heading -->
 		<!-- wp:list -->
 		<ul class="wp-block-list"><!-- wp:list-item -->
@@ -63,7 +73,7 @@
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">3. Para qué usamos los datos y con qué base legal</h2>
+		<h2 class="wp-block-heading has-large-font-size">4. Para qué usamos los datos y con qué base legal</h2>
 		<!-- /wp:heading -->
 		<!-- wp:list -->
 		<ul class="wp-block-list"><!-- wp:list-item -->
@@ -84,7 +94,7 @@
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">4. Cuánto tiempo conservamos los datos</h2>
+		<h2 class="wp-block-heading has-large-font-size">5. Cuánto tiempo conservamos los datos</h2>
 		<!-- /wp:heading -->
 		<!-- wp:list -->
 		<ul class="wp-block-list"><!-- wp:list-item -->
@@ -99,10 +109,10 @@
 		<!-- /wp:list -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">5. A quién comunicamos los datos</h2>
+		<h2 class="wp-block-heading has-large-font-size">6. A quién comunicamos los datos</h2>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
-		<p>No cedemos tus datos a terceros, salvo obligación legal. Los datos del registro de proyectos avalados son públicos en esta web, tal como se indica en el apartado 3.</p>
+		<p>No cedemos tus datos a terceros, salvo obligación legal. Los datos del registro de proyectos avalados son públicos en esta web, tal como se indica en el apartado 4. Los miembros del Consejo que evalúan las solicitudes pueden estar en otros países, como se explica en el apartado 7.</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph -->
 		<p>Para prestar el servicio contamos con proveedores que tratan datos por cuenta del Consejo (encargados del tratamiento), con los que tenemos firmados los contratos que exige el RGPD:</p>
@@ -117,48 +127,62 @@
 		<!-- /wp:list -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">6. Transferencias internacionales</h2>
+		<h2 class="wp-block-heading has-large-font-size">7. Transferencias internacionales</h2>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
-		<p>Los datos se alojan en la Unión Europea. [Si algún proveedor trata datos fuera del Espacio Económico Europeo, o si miembros del Consejo en otros países acceden a las solicitudes, indicarlo aquí junto con la garantía que se aplica, por ejemplo las cláusulas contractuales tipo de la Comisión Europea.]</p>
+		<p>Los datos se alojan en servidores de la Unión Europea. El Consejo es un organismo internacional con miembros en distintos países de Iberoamérica, y los miembros que participan en la evaluación de las solicitudes o en la respuesta a las consultas pueden acceder a tus datos desde fuera del Espacio Económico Europeo. Esto es una transferencia internacional de datos.</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:paragraph -->
+		<p>Solo acceden las personas que lo necesitan para su función, con un usuario propio y con estas garantías:</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:list -->
+		<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Países con nivel de protección reconocido por la Comisión Europea</strong> (por ejemplo, Argentina y Uruguay): no se necesitan garantías adicionales (art. 45 RGPD).</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Resto de países:</strong> cláusulas contractuales tipo aprobadas por la Comisión Europea, firmadas con cada miembro que accede a los datos (art. 46 RGPD). [Confirmar que están firmadas antes de publicar.]</li>
+<!-- /wp:list-item --></ul>
+		<!-- /wp:list -->
+		<!-- wp:paragraph -->
+		<p>Puedes pedir una copia de estas garantías escribiendo a [correo electrónico].</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">7. Tus derechos</h2>
+		<h2 class="wp-block-heading has-large-font-size">8. Tus derechos</h2>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
-		<p>Puedes ejercer en cualquier momento tus derechos de <strong>acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad</strong>, y <strong>retirar tu consentimiento</strong> sin que ello afecte a la licitud del tratamiento anterior.</p>
+		<p>Puedes ejercer en cualquier momento tus derechos de <strong>acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad</strong>, y <strong>retirar tu consentimiento</strong> sin que ello afecte a la licitud del tratamiento anterior. En varios países de Iberoamérica se conocen como <strong>derechos ARCO</strong> (acceso, rectificación, cancelación y oposición): están incluidos en los anteriores.</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph -->
-		<p>Para hacerlo, escribe a [correo electrónico] o al domicilio indicado en el apartado 1, con el asunto «Protección de datos» e indicando el derecho que quieres ejercer. Si tenemos dudas sobre tu identidad, podremos pedirte información adicional para confirmarla.</p>
+		<p>Para hacerlo, escribe a [correo electrónico] o al domicilio indicado en el apartado 1, con el asunto «Protección de datos» e indicando el derecho que quieres ejercer. Puedes hacerlo desde cualquier país. Te responderemos en el plazo de un mes, que podrá ampliarse dos meses más en casos complejos, avisándote antes. Si tenemos dudas sobre tu identidad, podremos pedirte información adicional para confirmarla.</p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph -->
-		<p>Si consideras que no hemos atendido correctamente tu solicitud, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">www.aepd.es</a>).</p>
+		<p>Si consideras que no hemos atendido correctamente tu solicitud, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">www.aepd.es</a>). Si vives fuera de España, también puedes acudir a la autoridad de protección de datos de tu país.</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">8. Menores de edad</h2>
+		<h2 class="wp-block-heading has-large-font-size">9. Edad mínima</h2>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
-		<p>Los formularios de esta web no están dirigidos a menores de 14 años. Si eres menor de esa edad, no nos envíes datos personales sin el consentimiento de tus padres o tutores.</p>
+		<p>Los formularios de esta web están dirigidos a personas mayores de 18 años, que normalmente los envían en nombre de una institución. Si eres menor de edad, no nos envíes datos personales.</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">9. Seguridad</h2>
+		<h2 class="wp-block-heading has-large-font-size">10. Seguridad</h2>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
 		<p>Aplicamos medidas técnicas y organizativas para proteger tus datos: conexión cifrada (HTTPS), acceso al panel solo para las personas autorizadas, copias de seguridad y protección de los formularios contra envíos automáticos.</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">10. Cookies</h2>
+		<h2 class="wp-block-heading has-large-font-size">11. Cookies</h2>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
 		<p>Esta web no usa cookies de análisis ni de publicidad. Solo utiliza cookies técnicas imprescindibles para que las personas autorizadas puedan iniciar sesión en el panel de administración. La tipografía se sirve desde nuestro propio servidor, sin conectar con servicios de terceros.</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading {"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">11. Cambios en este aviso</h2>
+		<h2 class="wp-block-heading has-large-font-size">12. Cambios en este aviso</h2>
 		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
 		<p>Podemos actualizar este aviso para adaptarlo a cambios legales o en nuestros servicios. Publicaremos aquí siempre la versión vigente.</p>
