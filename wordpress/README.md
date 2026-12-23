@@ -74,8 +74,19 @@ para cambiarlo y pulsa **Guardar**. La cabecera, el menú y el pie se editan en 
 cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Store' && zip -r iberoape.zip iberoape -x '*.DS_Store'
 ```
 
+## Tienda (WooCommerce) – pago de la aplicación del aval
+
+1. **Plugins → Añadir nuevo plugin** → busca **WooCommerce** → **Instalar ahora** → **Activar**.
+2. En el asistente de WooCommerce indica el país de la tienda y la **moneda**. Puedes saltar lo demás.
+3. Al volver al Escritorio, el plugin IberoAPE (1.6.0 o posterior) crea solo el producto **«Aplicación para aval de proyecto y/o programa educativo»** (4,450.00, virtual, una unidad por compra, SKU APLICAAVAL2023). El precio y el texto se cambian en **Productos**.
+4. **Métodos de pago:** WooCommerce → Ajustes → Pagos. Instala el del servicio elegido (Stripe, Mercado Pago o PayPal) y conéctalo con la cuenta del Consejo.
+5. **Lanzar la tienda:** WooCommerce → Inicio → «Lanzar tienda» (o WooCommerce → Ajustes → Visibilidad del sitio → En vivo). Mientras está en «Próximamente», los visitantes no pueden pagar.
+
+El botón **«Realice su pago aquí»** de Solicitar aval no necesita enlace: si el producto está publicado, lleva directamente a **Finalizar compra** con la aplicación ya en el carrito (sin cuenta de cliente). En el pago se pide el **nombre del proyecto**, que aparece en el pedido y en los correos. Los pedidos están en **WooCommerce → Pedidos**.
+
 ## Historial de versiones
 
+- **0.8.2** (+ plugin IberoAPE 1.6.0) – Tienda con WooCommerce: el plugin crea el producto de la aplicación del aval y el botón «Realice su pago aquí» lleva a Finalizar compra con él en el carrito; campo obligatorio «Nombre del proyecto» en el pago; sin doble añadido al carrito. El tema quita el icono de cuenta y el mini carrito que WooCommerce añade a la cabecera y usa su cabecera y pie en Finalizar compra.
 - **0.8.1** – Documentos de Solicitar aval incluidos en el tema (assets/docs): «Bases y requisitos» (PDF) y «Formato de aplicación» (Word). Al instalarlo se copian a la Biblioteca de medios y se enlazan a sus botones (se abren en pestaña nueva), solo si esos botones aún no tenían enlace. El botón de pago sigue pendiente de enlace.
 - **0.8.0** – Sección Solicitar aval: botón «Bases y requisitos» antes del formulario y, después, «Descargue el formato de aplicación aquí» y «Realice su pago aquí». Los enlaces se ponen en el editor (bloque Botón → enlace); mientras un botón no tiene enlace, los visitantes no lo ven y quien edita lo ve con borde discontinuo y «Falta el enlace». Se añaden al Inicio una sola vez, con revisión previa.
 - **Plugin IberoAPE 1.5.0** – En IberoAPE → Ajustes se pueden cambiar el asunto de los avisos por correo (con {nombre}, {correo}, {motivo}, {institucion}, {tipo}) y el nombre del remitente.

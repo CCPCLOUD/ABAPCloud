@@ -26,6 +26,9 @@ require_once get_theme_file_path( 'inc/cuerpo-colegiado.php' );
 // Botones de Solicitar aval: bases, formato de aplicación y pago (0.8.0).
 require_once get_theme_file_path( 'inc/solicitar-aval.php' );
 
+// WooCommerce: sin icono de cuenta ni mini carrito en la cabecera (0.8.2).
+require_once get_theme_file_path( 'inc/tienda.php' );
+
 function cipe_enqueue_styles() {
 	wp_enqueue_style(
 		'cipe-style',

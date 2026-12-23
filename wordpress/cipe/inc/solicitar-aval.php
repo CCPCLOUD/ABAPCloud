@@ -345,6 +345,16 @@ function cipe_aval_button_without_link( $html, $block ) {
 	if ( '' !== $href && '#' !== $href ) {
 		return $html;
 	}
+	// Botón de pago sin enlace propio: si la tienda (WooCommerce + plugin
+	// IberoAPE) está lista, lleva directamente a pagar la aplicación.
+	$text = remove_accents( wp_strip_all_tags( $html ) );
+	if ( false !== stripos( $text, 'pago' ) && function_exists( 'iberoape_pago_url' ) ) {
+		$pago = iberoape_pago_url();
+		if ( '' !== $pago ) {
+			$tags->set_attribute( 'href', $pago );
+			return $tags->get_updated_html();
+		}
+	}
 	if ( ! current_user_can( 'edit_pages' ) ) {
 		return '';
 	}
