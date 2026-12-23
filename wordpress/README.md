@@ -79,7 +79,11 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 1. **Plugins → Añadir nuevo plugin** → busca **WooCommerce** → **Instalar ahora** → **Activar**.
 2. En el asistente de WooCommerce indica el país de la tienda y la **moneda**. Puedes saltar lo demás.
 3. Al volver al Escritorio, el plugin IberoAPE (1.6.0 o posterior) crea solo el producto **«Aplicación para aval de proyecto y/o programa educativo»** (4,450.00, virtual, una unidad por compra, SKU APLICAAVAL2023). El precio y el texto se cambian en **Productos**.
-4. **Métodos de pago:** WooCommerce → Ajustes → Pagos. Instala el del servicio elegido (Stripe, Mercado Pago o PayPal) y conéctalo con la cuenta del Consejo.
+4. **Moneda:** WooCommerce → Ajustes → General → Opciones de moneda → **Peso mexicano ($)**, separador de miles «,», decimal «.», 2 decimales.
+   **Métodos de pago** (WooCommerce → Ajustes → Pagos):
+   - **Stripe** (tarjetas, Apple Pay/Google Pay y, opcional, OXXO): plugin oficial «WooCommerce Stripe Payment Gateway».
+   - **PayPal**: plugin oficial «WooCommerce PayPal Payments», con una cuenta PayPal **Business**. Para no mostrar dos formularios de tarjeta, deja las tarjetas en Stripe y usa PayPal solo con su botón.
+   - Prueba primero en modo de prueba (Stripe) y *sandbox* (PayPal); los cobros reales se activan en AWS con HTTPS.
 5. **Lanzar la tienda:** WooCommerce → Inicio → «Lanzar tienda» (o WooCommerce → Ajustes → Visibilidad del sitio → En vivo). Mientras está en «Próximamente», los visitantes no pueden pagar.
 
 El botón **«Realice su pago aquí»** de Solicitar aval no necesita enlace: si el producto está publicado, lleva directamente a **Finalizar compra** con la aplicación ya en el carrito (sin cuenta de cliente). En el pago se pide el **nombre del proyecto**, que aparece en el pedido y en los correos. Los pedidos están en **WooCommerce → Pedidos**.
