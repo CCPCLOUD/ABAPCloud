@@ -16,21 +16,89 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Un botón con el estilo «Contorno con flecha».
+ * Documentos de la sección (en assets/docs del tema).
  *
- * @param string $text Texto del botón.
+ * @return array clave => [archivo, título, tipo MIME, palabra que identifica su botón]
+ */
+function cipe_aval_docs() {
+	return array(
+		'bases'   => array( 'AVAL_DE_PROYECTOS_APE_2027.pdf', 'Aval de proyectos APE 2027 – Bases y requisitos', 'application/pdf', 'bases' ),
+		'formato' => array( 'FORMATO_DE_AVAL_PROYECTOS.docx', 'Formato de aval de proyectos', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'formato' ),
+	);
+}
+
+/**
+ * Copia un documento del tema a la Biblioteca de medios (una sola vez) y
+ * devuelve su dirección. Si no se puede copiar, devuelve la del tema.
+ *
+ * @param string $key      Clave de cipe_aval_docs().
+ * @param bool   $to_media Copiarlo a la Biblioteca de medios.
  * @return string
  */
-function cipe_aval_button( $text ) {
-	return '<!-- wp:button {"className":"is-style-arrow-outline cipe-aval-btn"} -->
+function cipe_aval_doc_url( $key, $to_media = true ) {
+	$docs = cipe_aval_docs();
+	if ( ! isset( $docs[ $key ] ) ) {
+		return '';
+	}
+	list( $name, $title, $mime ) = $docs[ $key ];
+	$file     = get_theme_file_path( 'assets/docs/' . $name );
+	$fallback = get_theme_file_uri( 'assets/docs/' . $name );
+	$ids      = (array) get_option( 'cipe_media_ids', array() );
+	if ( ! empty( $ids[ $name ] ) && wp_get_attachment_url( $ids[ $name ] ) ) {
+		return wp_get_attachment_url( $ids[ $name ] );
+	}
+	if ( ! $to_media || ! is_readable( $file ) || ! current_user_can( 'upload_files' ) ) {
+		return $fallback;
+	}
+	$upload = wp_upload_bits( $name, null, file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( ! empty( $upload['error'] ) ) {
+		return $fallback;
+	}
+	$id = wp_insert_attachment(
+		array(
+			'post_mime_type' => $mime,
+			'post_title'     => $title,
+			'post_status'    => 'inherit',
+		),
+		$upload['file']
+	);
+	if ( ! $id || is_wp_error( $id ) ) {
+		return $fallback;
+	}
+	$ids[ $name ] = $id;
+	update_option( 'cipe_media_ids', $ids );
+	return $upload['url'];
+}
+
+/**
+ * Un botón con el estilo «Contorno con flecha». Con enlace, se abre en una
+ * pestaña nueva.
+ *
+ * @param string $text Texto del botón.
+ * @param string $url  Enlace (vacío: pendiente).
+ * @return string
+ */
+function cipe_aval_button( $text, $url = '' ) {
+	if ( '' === $url ) {
+		return '<!-- wp:button {"className":"is-style-arrow-outline cipe-aval-btn"} -->
 		<div class="wp-block-button is-style-arrow-outline cipe-aval-btn"><a class="wp-block-button__link wp-element-button">' . esc_html( $text ) . '</a></div>
+		<!-- /wp:button -->';
+	}
+	$attrs = array(
+		'className'  => 'is-style-arrow-outline cipe-aval-btn',
+		'url'        => $url,
+		'linkTarget' => '_blank',
+		'rel'        => 'noreferrer noopener',
+	);
+	return '<!-- wp:button ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' -->
+		<div class="wp-block-button is-style-arrow-outline cipe-aval-btn"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '" target="_blank" rel="noreferrer noopener">' . esc_html( $text ) . '</a></div>
 		<!-- /wp:button -->';
 }
 
 /**
  * Bloques que van antes del formulario: texto + «Bases y requisitos».
  */
-function cipe_aval_before_markup() {
+function cipe_aval_before_markup( $to_media = true ) {
 	return '<!-- wp:group {"className":"cipe-aval-links","style":{"spacing":{"margin":{"top":"40px"},"blockGap":"18px"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group cipe-aval-links" style="margin-top:40px">
 		<!-- wp:paragraph {"fontSize":"medium"} -->
@@ -38,7 +106,7 @@ function cipe_aval_before_markup() {
 		<!-- /wp:paragraph -->
 		<!-- wp:buttons {"className":"cipe-aval-buttons"} -->
 		<div class="wp-block-buttons cipe-aval-buttons">
-		' . cipe_aval_button( 'Bases y requisitos' ) . '
+		' . cipe_aval_button( 'Bases y requisitos', cipe_aval_doc_url( 'bases', $to_media ) ) . '
 		</div>
 		<!-- /wp:buttons -->
 	</div>
@@ -48,7 +116,7 @@ function cipe_aval_before_markup() {
 /**
  * Bloques que van después del formulario: formato de aplicación y pago.
  */
-function cipe_aval_after_markup() {
+function cipe_aval_after_markup( $to_media = true ) {
 	return '<!-- wp:group {"className":"cipe-aval-links","style":{"spacing":{"margin":{"top":"48px"},"blockGap":"18px"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group cipe-aval-links" style="margin-top:48px">
 		<!-- wp:paragraph {"fontSize":"medium"} -->
@@ -56,7 +124,7 @@ function cipe_aval_after_markup() {
 		<!-- /wp:paragraph -->
 		<!-- wp:buttons {"className":"cipe-aval-buttons"} -->
 		<div class="wp-block-buttons cipe-aval-buttons">
-		' . cipe_aval_button( 'Descargue el formato de aplicación aquí' ) . '
+		' . cipe_aval_button( 'Descargue el formato de aplicación aquí', cipe_aval_doc_url( 'formato', $to_media ) ) . '
 		' . cipe_aval_button( 'Realice su pago aquí' ) . '
 		</div>
 		<!-- /wp:buttons -->
@@ -162,6 +230,83 @@ function cipe_upgrade_aval_080() {
 	set_transient( 'cipe_aval_080_notice', 1, DAY_IN_SECONDS );
 }
 add_action( 'admin_init', 'cipe_upgrade_aval_080', 32 );
+
+/**
+ * Pone los documentos en los botones «Bases y requisitos» y «Descargue el
+ * formato…» del Inicio (versión 0.8.1), solo si todavía no tienen enlace.
+ *
+ * @param array $blocks Bloques (se modifican).
+ * @param array $done   Claves ya enlazadas.
+ */
+function cipe_aval_link_docs( &$blocks, &$done ) {
+	foreach ( $blocks as &$block ) {
+		if ( ! empty( $block['innerBlocks'] ) ) {
+			cipe_aval_link_docs( $block['innerBlocks'], $done );
+		}
+		$class = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+		if ( 'core/button' !== $block['blockName'] || false === strpos( $class, 'cipe-aval-btn' ) || ! empty( $block['attrs']['url'] ) ) {
+			continue;
+		}
+		$text = trim( wp_strip_all_tags( $block['innerHTML'] ) );
+		$norm = function_exists( 'mb_strtolower' ) ? mb_strtolower( remove_accents( $text ) ) : strtolower( remove_accents( $text ) );
+		foreach ( cipe_aval_docs() as $key => $doc ) {
+			if ( isset( $done[ $key ] ) || false === strpos( $norm, $doc[3] ) ) {
+				continue;
+			}
+			$new = cipe_parse_real_blocks( cipe_aval_button( $text, cipe_aval_doc_url( $key ) ) );
+			if ( $new ) {
+				$block        = $new[0];
+				$done[ $key ] = true;
+			}
+			break;
+		}
+	}
+	unset( $block );
+}
+
+/**
+ * Enlaza los documentos en el Inicio, una sola vez.
+ */
+function cipe_upgrade_aval_docs_081() {
+	if ( get_option( 'cipe_aval_docs_081' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$front_id = (int) get_option( 'page_on_front' );
+	$front    = $front_id ? get_post( $front_id ) : null;
+	if ( ! $front || false === strpos( $front->post_content, 'cipe-aval-btn' ) ) {
+		return;
+	}
+	update_option( 'cipe_aval_docs_081', 1 );
+	$blocks = parse_blocks( $front->post_content );
+	$done   = array();
+	cipe_aval_link_docs( $blocks, $done );
+	if ( ! $done ) {
+		return;
+	}
+	if ( function_exists( 'wp_save_post_revision' ) ) {
+		wp_save_post_revision( $front->ID );
+	}
+	wp_update_post(
+		array(
+			'ID'           => $front->ID,
+			'post_content' => wp_slash( serialize_blocks( $blocks ) ),
+		)
+	);
+	set_transient( 'cipe_aval_081_notice', 1, DAY_IN_SECONDS );
+}
+add_action( 'admin_init', 'cipe_upgrade_aval_docs_081', 33 );
+
+/**
+ * Aviso en el Escritorio después de enlazar los documentos.
+ */
+function cipe_aval_docs_notice() {
+	if ( ! get_transient( 'cipe_aval_081_notice' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	delete_transient( 'cipe_aval_081_notice' );
+	echo '<div class="notice notice-info is-dismissible"><p><strong>Tema 0.8.1:</strong> las «Bases y requisitos» (PDF) y el «Formato de aplicación» (Word) se copiaron a la Biblioteca de medios y se enlazaron a sus botones en «Solicitar aval». Para cambiarlos más adelante, sube el documento nuevo desde el enlace del botón.</p></div>';
+}
+add_action( 'admin_notices', 'cipe_aval_docs_notice' );
 
 /**
  * Aviso en el Escritorio después de añadir los botones.
