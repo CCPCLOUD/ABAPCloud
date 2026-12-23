@@ -23,6 +23,9 @@ require_once get_theme_file_path( 'inc/onepage.php' );
 // Cuerpo colegiado: ficha de la Directora General (desde la versión 0.7.0).
 require_once get_theme_file_path( 'inc/cuerpo-colegiado.php' );
 
+// Botones de Solicitar aval: bases, formato de aplicación y pago (0.8.0).
+require_once get_theme_file_path( 'inc/solicitar-aval.php' );
+
 function cipe_enqueue_styles() {
 	wp_enqueue_style(
 		'cipe-style',

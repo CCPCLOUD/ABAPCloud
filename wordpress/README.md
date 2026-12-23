@@ -76,6 +76,7 @@ cd wordpress && rm -f cipe.zip iberoape.zip && zip -r cipe.zip cipe -x '*.DS_Sto
 
 ## Historial de versiones
 
+- **0.8.0** – Sección Solicitar aval: botón «Bases y requisitos» antes del formulario y, después, «Descargue el formato de aplicación aquí» y «Realice su pago aquí». Los enlaces se ponen en el editor (bloque Botón → enlace); mientras un botón no tiene enlace, los visitantes no lo ven y quien edita lo ve con borde discontinuo y «Falta el enlace». Se añaden al Inicio una sola vez, con revisión previa.
 - **Plugin IberoAPE 1.5.0** – En IberoAPE → Ajustes se pueden cambiar el asunto de los avisos por correo (con {nombre}, {correo}, {motivo}, {institucion}, {tipo}) y el nombre del remitente.
 - **Plugin IberoAPE 1.4.2** – El buscador no distingue tildes ni mayúsculas («PSICOLOGÍA» encuentra «Psicologia»), busca también en el alcance y admite varias palabras en cualquier orden.
 - **Plugin IberoAPE 1.4.1** – Si un proyecto se guarda sin nombre, la web usa la primera línea del «Alcance del aval» (o «—») y el panel muestra un aviso para completarlo.

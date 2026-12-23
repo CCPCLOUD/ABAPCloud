@@ -1,7 +1,7 @@
 /*
 Theme Name: Consejo Iberoamericano
 Description: Tema de bloques para el Consejo Iberoamericano de Arte, Psicología y Educación. Textos e imágenes editables desde el editor visual.
-Version: 0.7.2
+Version: 0.8.0
 Requires at least: 6.6
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -557,4 +557,35 @@ h3.cipe-member-name {
 .cipe-hero-title,
 h2.cipe-section-title {
 	font-size: clamp(26px, 3.2vw, 36px) !important;
+}
+
+/* ---------- Solicitar aval: bases, formato y pago (0.8.0) ---------- */
+.cipe-aval-buttons {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 16px;
+	max-width: 560px;
+}
+.cipe-aval-btn .wp-block-button__link {
+	width: 100%;
+	font-size: 20px;
+}
+.cipe-aval-links + .wp-block-iberoape-formulario-solicitud {
+	margin-top: 48px !important;
+}
+/* Botón sin enlace: solo lo ve quien edita la web. */
+.cipe-aval-btn .wp-block-button__link.cipe-link-missing {
+	border-style: dashed;
+	opacity: 0.6;
+	cursor: help;
+}
+.cipe-aval-btn .wp-block-button__link.cipe-link-missing::before {
+	content: "Falta el enlace · ";
+	font-size: 14px;
+	font-weight: 600;
+}
+@media (max-width: 600px) {
+	.cipe-aval-btn .wp-block-button__link {
+		font-size: 18px;
+	}
 }

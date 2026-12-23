@@ -79,6 +79,10 @@
 	</div>
 	<!-- /wp:columns -->
 
+	<?php echo cipe_aval_before_markup(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+
 	<!-- wp:iberoape/formulario-solicitud {"style":{"spacing":{"margin":{"top":"23px"}}}} /-->
+
+	<?php echo cipe_aval_after_markup(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 </div>
 <!-- /wp:group -->
